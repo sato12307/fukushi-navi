@@ -38,8 +38,9 @@ function box (key, A) {
   if (!ISO.test(A.checked)) die(`${key}：checked が年月日でない`)
   for (const it of A.items) for (const k of ['from', 'to', 'on']) if (it[k] && !ISO.test(it[k])) die(`${key}：${k} が年月日でない（${it[k]}）`)
   const ends = A.items.map((it) => it.to || it.on).filter(Boolean).sort()
-  const until = ends.length ? ends[ends.length - 1] : A.checked
   const lim = addDays(A.checked, 7)
+  // 日程の無い地域（「次の日程はまだ出ていません」だけ）は、確かめた日から7日まで、その一言を出しておく
+  const until = ends.length ? ends[ends.length - 1] : lim
   const cy = A.checked.slice(0, 4)
   const li = A.items.map((it) => {
     const end = it.to || it.on
