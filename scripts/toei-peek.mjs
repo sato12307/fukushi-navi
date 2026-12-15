@@ -1,9 +1,9 @@
 // 自動生成：scripts/toei-nerai.mjs が .dist/toei-pack.html と同じ行から書く。手で直さない。
 // 有料資料の2章の冒頭。行数が12に届くまで区市町をまたいで丸ごと出し、続く3件は見出しだけ。
 // 記事への貼り付けは scripts/stamp-offers.mjs。
-// 資料＝2022年5月〜2026年5月の定期募集16回・読み取り日 2026-09-22
-export const TOEI_PEEK = `    <h4 class="pk">2. 当たりやすさと住みやすさが両方そろう申込先（245件）</h4>
-    <p>倍率の<strong>中央値が5倍未満</strong>で、かつ<strong>エレベーターがあり</strong>、<strong>築年数が39年以下</strong>（観測できた1,456件の中央値）の申込先です。4件以上観測できたものだけなので、<strong>1回だけたまたま空いた住宅は入りません</strong>。31の区市町にまたがり、倍率の中央値は2倍、築年数の中央値は31年です。区市町ごと、倍率の低い順。</p>
+// 資料＝2022年5月〜2026年8月の定期募集17回・読み取り日 2026-12-15
+export const TOEI_PEEK = `    <h4 class="pk">2. 当たりやすさと住みやすさが両方そろう申込先（247件）</h4>
+    <p>倍率の<strong>中央値が5倍未満</strong>で、かつ<strong>エレベーターがあり</strong>、<strong>築年数が39年以下</strong>（観測できた1,504件の中央値）の申込先です。4件以上観測できたものだけなので、<strong>1回だけたまたま空いた住宅は入りません</strong>。31の区市町にまたがり、倍率の中央値は2倍、築年数の中央値は31年です。区市町ごと、倍率の低い順。</p>
     <h4 class="pk">三鷹市（2件）</h4>
     <div class="table-wrap"><table style="white-space:nowrap">
     <thead><tr><th>区市町</th><th>住宅</th><th>募集区分</th><th class="num">中央値</th><th>EV</th><th>建てられた年</th><th>間取り・広さ</th><th class="num">最低</th><th class="num">最高</th><th class="num">観測</th><th class="num">申込0</th><th>同じ名前の町丁目（世帯・住宅侵入 2021〜2025年の5年間）</th></tr></thead>
@@ -56,8 +56,8 @@ export const TOEI_PEEK = `    <h4 class="pk">2. 当たりやすさと住みや�
 // ★関所（scripts/toei-put-pack.mjs）が資料の本文と突き合わせるための内訳。
 //   本体と見出しは資料の中で離れて出る（見出しと見出しの間に表が挟まる）ので、
 //   つなげた文字列では一致しない。**分けたまま渡す**。2か所で組み直すとずれる。
-export const TOEI_PEEK_BODY = `    <h4 class="pk">2. 当たりやすさと住みやすさが両方そろう申込先（245件）</h4>
-    <p>倍率の<strong>中央値が5倍未満</strong>で、かつ<strong>エレベーターがあり</strong>、<strong>築年数が39年以下</strong>（観測できた1,456件の中央値）の申込先です。4件以上観測できたものだけなので、<strong>1回だけたまたま空いた住宅は入りません</strong>。31の区市町にまたがり、倍率の中央値は2倍、築年数の中央値は31年です。区市町ごと、倍率の低い順。</p>
+export const TOEI_PEEK_BODY = `    <h4 class="pk">2. 当たりやすさと住みやすさが両方そろう申込先（247件）</h4>
+    <p>倍率の<strong>中央値が5倍未満</strong>で、かつ<strong>エレベーターがあり</strong>、<strong>築年数が39年以下</strong>（観測できた1,504件の中央値）の申込先です。4件以上観測できたものだけなので、<strong>1回だけたまたま空いた住宅は入りません</strong>。31の区市町にまたがり、倍率の中央値は2倍、築年数の中央値は31年です。区市町ごと、倍率の低い順。</p>
     <h4 class="pk">三鷹市（2件）</h4>
     <div class="table-wrap"><table style="white-space:nowrap">
     <thead><tr><th>区市町</th><th>住宅</th><th>募集区分</th><th class="num">中央値</th><th>EV</th><th>建てられた年</th><th>間取り・広さ</th><th class="num">最低</th><th class="num">最高</th><th class="num">観測</th><th class="num">申込0</th><th>同じ名前の町丁目（世帯・住宅侵入 2021〜2025年の5年間）</th></tr></thead>
@@ -108,4 +108,4 @@ export const TOEI_PEEK_NEXT = ["    <h4 class=\"pk\">北区（3件）</h4>","   
 // 抜粋の表の右端（住環境の数字）に添える注記。記事では抜粋の枠の外に置く（scripts/offer-block.mjs）。
 export const TOEI_PEEK_NOTE = `抜粋の表の右端は、住宅名と同じ名前の町丁目の数字です（姉妹サイト<a href="https://living-environments.com/">住環境データ東京</a>が町丁目ごとに集計）。住宅侵入は2021〜2025年の5年間の<strong>件数そのもので、率ではありません</strong>（世帯の多い町ほど大きく出ます）。<strong>建物の所在地がその町丁目と一致しない場合があります</strong>。「（町全体・2つの丁目）」のように書いたものは、住宅名が町の名前までしか一致しなかったときの、町全体の合計です（丁目が3つ以下で、世帯が5,000未満の町だけ）。「数字なし」は、町が広いか、同じ区に同じ名前の町丁目が2つ以上あって決められないため、数字を付けていないという意味です（同じ名前の町丁目が見つからないものは「—」）。0件は被害がなかったという意味ではありません（警察に届出があって初めて数えられます）。出典＝警視庁「区市町村の町丁別、罪種別及び手口別認知件数」（東京都オープンデータ・<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a>）、総務省統計局「令和2年国勢調査 小地域集計」（世帯数）。当サイトが住宅名と突き合わせて加工したもので、警視庁・総務省統計局が作成したものではありません。`
 // 売り場カードの文言に使う数（資料と同じ定数）：観測の下限（募集件数）・すいているの線（倍率）・募集回の数
-export const TOEI_FACTS = {"minN":4,"suki":5,"rounds":16,"gold":245,"sukiOff":350,"sukiOffPct":59,"ageMed":39}
+export const TOEI_FACTS = {"minN":4,"suki":5,"rounds":17,"gold":247,"sukiOff":350,"sukiOffPct":59,"ageMed":39}

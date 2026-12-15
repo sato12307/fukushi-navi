@@ -1,13 +1,13 @@
 {
  "_doc": "大阪府営住宅の総合募集（令和7年4月〜）の回×区分・回×地域（管理センター）・住戸の条件ごとの集計（2026-10-01）。指定管理者3社が公表する総合募集受付状況表を読み、同じ回の募集住宅一覧と申込区分コードで結んで数えた。住戸ごとの行は持たない。",
- "checked": "2026-10-01",
+ "checked": "2026-12-15",
  "pages": {
-  "千里": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=493",
-  "高槻": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=493",
-  "守口": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=493",
-  "堺東": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=493",
-  "泉北": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=493",
-  "岸和田": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=493",
+  "千里": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=504",
+  "高槻": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=504",
+  "守口": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=504",
+  "堺東": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=504",
+  "泉北": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=504",
+  "岸和田": "https://www.osakafueijutaku.jp/whats-new/whats-new-detail.php?news-id=504",
   "布施": "https://osaka-fujyu.com/news/",
   "藤井寺": "https://www.osaka-fuei.com/info/index.html"
  },
@@ -66,6 +66,12 @@
    "url": "https://www.osaka-fuei.com/pdf/r8_3-2.pdf",
    "totalPrinted": 1232,
    "records": 1232,
+   "duplicateCodes": []
+  },
+  "2026-10": {
+   "url": "https://www.osaka-fuei.com/pdf/r8_4-2.pdf",
+   "totalPrinted": 914,
+   "records": 914,
    "duplicateCodes": []
   }
  },
@@ -1497,84 +1503,242 @@
      "file": "https://www.osaka-fuei.com/pdf/tousen_r08_3/b_h.pdf"
     }
    ]
+  },
+  {
+   "round": "2026-10",
+   "kai": "令和8年度第4回",
+   "sum": {
+    "koho": 914,
+    "uke": 4591
+   },
+   "published": {
+    "koho": 914,
+    "uke": 4591
+   },
+   "cats": {
+    "新婚・子育てあき家": {
+     "koho": 193,
+     "uke": 301,
+     "rows": 193,
+     "zero": 100
+    },
+    "一般あき家": {
+     "koho": 239,
+     "uke": 923,
+     "rows": 239,
+     "zero": 119
+    },
+    "福祉あき家": {
+     "koho": 335,
+     "uke": 3150,
+     "rows": 335,
+     "zero": 128
+    },
+    "福祉事故": {
+     "koho": 32,
+     "uke": 108,
+     "rows": 32,
+     "zero": 14
+    },
+    "子育てあき家": {
+     "koho": 78,
+     "uke": 42,
+     "rows": 78,
+     "zero": 48
+    },
+    "車いすあき家": {
+     "koho": 13,
+     "uke": 18,
+     "rows": 13,
+     "zero": 8
+    },
+    "一般事故": {
+     "koho": 10,
+     "uke": 4,
+     "rows": 10,
+     "zero": 6
+    },
+    "車いす事故": {
+     "koho": 3,
+     "uke": 3,
+     "rows": 3,
+     "zero": 1
+    },
+    "親子近居あき家": {
+     "koho": 6,
+     "uke": 0,
+     "rows": 6,
+     "zero": 6
+    },
+    "シルバーあき家": {
+     "koho": 5,
+     "uke": 42,
+     "rows": 5,
+     "zero": 1
+    }
+   },
+   "centers": {
+    "千里": {
+     "koho": 86,
+     "uke": 1369,
+     "rows": 86,
+     "zero": 29
+    },
+    "高槻": {
+     "koho": 76,
+     "uke": 567,
+     "rows": 76,
+     "zero": 24
+    },
+    "守口": {
+     "koho": 214,
+     "uke": 567,
+     "rows": 214,
+     "zero": 113
+    },
+    "堺東": {
+     "koho": 90,
+     "uke": 830,
+     "rows": 90,
+     "zero": 22
+    },
+    "泉北": {
+     "koho": 90,
+     "uke": 131,
+     "rows": 90,
+     "zero": 58
+    },
+    "岸和田": {
+     "koho": 165,
+     "uke": 233,
+     "rows": 165,
+     "zero": 112
+    },
+    "布施": {
+     "koho": 82,
+     "uke": 543,
+     "rows": 82,
+     "zero": 23
+    },
+    "藤井寺": {
+     "koho": 111,
+     "uke": 351,
+     "rows": 111,
+     "zero": 50
+    }
+   },
+   "files": [
+    {
+     "center": "千里",
+     "file": "https://www.osakafueijutaku.jp/whats-new/release/2026-4-senri-general-recruitment-reception-status.pdf"
+    },
+    {
+     "center": "高槻",
+     "file": "https://www.osakafueijutaku.jp/whats-new/release/2026-4-takatsuki-general-recruitment-reception-status.pdf"
+    },
+    {
+     "center": "守口",
+     "file": "https://www.osakafueijutaku.jp/whats-new/release/2026-4-moriguchi-general-recruitment-reception-status.pdf"
+    },
+    {
+     "center": "堺東",
+     "file": "https://www.osakafueijutaku.jp/whats-new/release/2026-4-sakaihigashi-general-recruitment-reception-status.pdf"
+    },
+    {
+     "center": "泉北",
+     "file": "https://www.osakafueijutaku.jp/whats-new/release/2026-4-senboku-general-recruitment-reception-status.pdf"
+    },
+    {
+     "center": "岸和田",
+     "file": "https://www.osakafueijutaku.jp/whats-new/release/2026-4-kishiwada-general-recruitment-reception-status.pdf"
+    },
+    {
+     "center": "布施",
+     "file": "https://osaka-fujyu.com/news/media-download/143/6a15fe876d900e2d/PDF/"
+    },
+    {
+     "center": "藤井寺",
+     "file": "https://www.osaka-fuei.com/pdf/tousen_r08_4/b_h.pdf"
+    }
+   ]
   }
  ],
  "byWalk": {
   "徒歩10分以内": {
-   "koho": 3179,
-   "uke": 19144,
-   "rows": 3175,
-   "zero": 1337
+   "koho": 3469,
+   "uke": 21457,
+   "rows": 3465,
+   "zero": 1449
   },
   "徒歩11〜20分": {
-   "koho": 3762,
-   "uke": 16622,
-   "rows": 3762,
-   "zero": 1901
+   "koho": 4091,
+   "uke": 18270,
+   "rows": 4091,
+   "zero": 2042
   },
   "バス": {
-   "koho": 3698,
-   "uke": 5599,
-   "rows": 3698,
-   "zero": 2542
+   "koho": 3991,
+   "uke": 6218,
+   "rows": 3991,
+   "zero": 2720
   },
   "徒歩21分以上": {
-   "koho": 95,
-   "uke": 31,
-   "rows": 95,
+   "koho": 97,
+   "uke": 42,
+   "rows": 97,
    "zero": 82
   }
  },
  "byEv": {
   "2階以上・その階にエレベーターが止まる": {
-   "koho": 4977,
-   "uke": 33070,
-   "rows": 4977,
-   "zero": 2046
+   "koho": 5467,
+   "uke": 36707,
+   "rows": 5467,
+   "zero": 2231
   },
   "1階": {
-   "koho": 1509,
-   "uke": 4878,
-   "rows": 1509,
-   "zero": 707
+   "koho": 1632,
+   "uke": 5300,
+   "rows": 1632,
+   "zero": 763
   },
   "2階以上・エレベーターが止まらない（通過・なし）": {
-   "koho": 4238,
-   "uke": 3314,
-   "rows": 4238,
-   "zero": 3109
+   "koho": 4539,
+   "uke": 3846,
+   "rows": 4539,
+   "zero": 3299
   }
  },
  "byBuilt": {
   "1970年代": {
-   "koho": 3888,
-   "uke": 3885,
-   "rows": 3888,
-   "zero": 2698
+   "koho": 4177,
+   "uke": 4328,
+   "rows": 4177,
+   "zero": 2887
   },
   "1980年代": {
-   "koho": 1383,
-   "uke": 1458,
-   "rows": 1383,
-   "zero": 921
+   "koho": 1486,
+   "uke": 1646,
+   "rows": 1486,
+   "zero": 985
   },
   "1990年代": {
-   "koho": 2576,
-   "uke": 8311,
-   "rows": 2576,
-   "zero": 1269
+   "koho": 2786,
+   "uke": 9096,
+   "rows": 2786,
+   "zero": 1351
   },
   "2000年以降": {
-   "koho": 2283,
-   "uke": 27457,
-   "rows": 2283,
-   "zero": 470
+   "koho": 2552,
+   "uke": 30621,
+   "rows": 2552,
+   "zero": 530
   },
   "1969年以前": {
-   "koho": 594,
-   "uke": 151,
-   "rows": 594,
-   "zero": 504
+   "koho": 637,
+   "uke": 162,
+   "rows": 637,
+   "zero": 540
   }
  }
 }

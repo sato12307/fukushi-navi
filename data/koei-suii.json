@@ -429,6 +429,13 @@
      "koho": 84,
      "mo": 694,
      "bairitsu": 8.3
+    },
+    {
+     "round": "2026-11",
+     "label": "令和8年11月",
+     "koho": 68,
+     "mo": 472,
+     "bairitsu": 6.9
     }
    ],
    "dropped": [
@@ -469,17 +476,17 @@
     }
    ],
    "stats": {
-    "n": 6,
+    "n": 7,
     "first": "令和元年5月",
-    "last": "令和6年11月",
-    "min": 8.1,
-    "minAt": "令和元年5月",
+    "last": "令和8年11月",
+    "min": 6.9,
+    "minAt": "令和8年11月",
     "max": 12.6,
     "maxAt": "令和5年5月",
-    "med": 10.1,
-    "latest": 8.3
+    "med": 10,
+    "latest": 6.9
    },
-   "allRounds": 13
+   "allRounds": 14
   },
   {
    "key": "shizuoka",
