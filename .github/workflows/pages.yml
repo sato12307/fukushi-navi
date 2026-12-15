@@ -54,6 +54,10 @@ jobs:
       # 公営住宅の面に「募集のお知らせメール（無料）」の1行を入れる（2026-11-19・送るのは Worker fukushiru-mail）
       - name: Stamp the notify-mail line on public housing pages
         run: node scripts/stamp-oshirase.mjs
+      # 公営住宅12地域の面に「次の募集」の箱を入れる（2026-12-15・中身は data/koei-next.json＝公式ページで確かめた日程と確かめた日）。
+      #   箱は最後の日か、確かめた日から7日を過ぎると、ページの上で「公式ページでご確認ください」に切り替わる。
+      - name: Stamp the next-recruitment box on public housing pages
+        run: node scripts/stamp-koei-next.mjs
       # 公開するファイルだけを _site に集める（2026-10-11）。それまではリポジトリの根をそのまま公開しており、
       #   README.md（立ち上げ時の作業メモ）・scripts/・tools/・indexnow.env まで誰でも開けた。
       #   data/ は記事からダウンロードのリンクを張っている（CSV・JSON）ので公開のまま。IndexNow の鍵のファイル（<鍵>.txt）も残す。

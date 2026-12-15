@@ -1,0 +1,765 @@
+{
+ "_doc": "koei-refresh.mjs の台帳。5市の生データ（.gitignore）を回ごとに要約したもの（行数・募集戸数・申込数の和・行の中身の指紋 h・公表の合計との照合 match）。CI はこれと比べて「新しい回」と「読み取りのずれ」を見分ける。手で書き換えない。",
+ "updated": "2026-12-15",
+ "cities": {
+  "kawasaki": {
+   "2019-06": {
+    "rows": 123,
+    "koho": 244,
+    "mo": 2992,
+    "h": "f47ff1bbce0f",
+    "match": true
+   },
+   "2019-09": {
+    "rows": 107,
+    "koho": 187,
+    "mo": 2363,
+    "h": "30bd2cbfc2b9",
+    "match": false
+   },
+   "2019-12": {
+    "rows": 113,
+    "koho": 154,
+    "mo": 2257,
+    "h": "dee64f516156",
+    "match": false
+   },
+   "2020-03": {
+    "rows": 95,
+    "koho": 128,
+    "mo": 2061,
+    "h": "8404ddb0fe85",
+    "match": true
+   },
+   "2020-06": {
+    "rows": 97,
+    "koho": 142,
+    "mo": 2060,
+    "h": "2ebf925495da",
+    "match": true
+   },
+   "2020-09": {
+    "rows": 82,
+    "koho": 113,
+    "mo": 2110,
+    "h": "72885ad9ced2",
+    "match": true
+   },
+   "2020-12": {
+    "rows": 115,
+    "koho": 220,
+    "mo": 2204,
+    "h": "1a47844f470e",
+    "match": true
+   },
+   "2021-03": {
+    "rows": 75,
+    "koho": 111,
+    "mo": 2109,
+    "h": "3ce59439016a",
+    "match": true
+   },
+   "2021-06": {
+    "rows": 116,
+    "koho": 218,
+    "mo": 2034,
+    "h": "276a23380659",
+    "match": true
+   },
+   "2021-09": {
+    "rows": 126,
+    "koho": 183,
+    "mo": 2290,
+    "h": "d54d79587f53",
+    "match": true
+   },
+   "2021-12": {
+    "rows": 132,
+    "koho": 250,
+    "mo": 2059,
+    "h": "f1bb15806616",
+    "match": true
+   },
+   "2022-03": {
+    "rows": 106,
+    "koho": 182,
+    "mo": 2134,
+    "h": "c1bcccad6449",
+    "match": true
+   },
+   "2022-06": {
+    "rows": 127,
+    "koho": 225,
+    "mo": 2056,
+    "h": "f84d9c927289",
+    "match": true
+   },
+   "2022-09": {
+    "rows": 99,
+    "koho": 150,
+    "mo": 2031,
+    "h": "6f09f533cf82",
+    "match": true
+   },
+   "2022-12": {
+    "rows": 98,
+    "koho": 161,
+    "mo": 1843,
+    "h": "e4c8646db48f",
+    "match": true
+   },
+   "2023-06": {
+    "rows": 96,
+    "koho": 172,
+    "mo": 1766,
+    "h": "a78fc510677e",
+    "match": true
+   },
+   "2023-09": {
+    "rows": 89,
+    "koho": 167,
+    "mo": 1700,
+    "h": "1b2d212c35ef",
+    "match": true
+   },
+   "2023-12": {
+    "rows": 97,
+    "koho": 162,
+    "mo": 1864,
+    "h": "faf3b92c0174",
+    "match": false
+   },
+   "2024-03": {
+    "rows": 62,
+    "koho": 89,
+    "mo": 1456,
+    "h": "e347cf03f2b2",
+    "match": true
+   },
+   "2024-06": {
+    "rows": 105,
+    "koho": 204,
+    "mo": 1835,
+    "h": "5ef011bc16d0",
+    "match": false
+   },
+   "2024-09": {
+    "rows": 97,
+    "koho": 157,
+    "mo": 1711,
+    "h": "ed4cc2fff672",
+    "match": false
+   },
+   "2025-03": {
+    "rows": 84,
+    "koho": 123,
+    "mo": 1859,
+    "h": "f3a602ff2c77",
+    "match": true
+   },
+   "2025-06": {
+    "rows": 108,
+    "koho": 172,
+    "mo": 1720,
+    "h": "c1c17cfabbaf",
+    "match": true
+   },
+   "2025-09": {
+    "rows": 129,
+    "koho": 217,
+    "mo": 1897,
+    "h": "bd47b023927e",
+    "match": false
+   },
+   "2025-12": {
+    "rows": 119,
+    "koho": 172,
+    "mo": 1808,
+    "h": "8b2ff1514a29",
+    "match": true
+   },
+   "2026-03": {
+    "rows": 83,
+    "koho": 136,
+    "mo": 1577,
+    "h": "d6531d63a4f8",
+    "match": true
+   },
+   "2026-06": {
+    "rows": 95,
+    "koho": 160,
+    "mo": 1682,
+    "h": "b7d3b4d1a8aa",
+    "match": true
+   },
+   "2026-09": {
+    "rows": 118,
+    "koho": 256,
+    "mo": 1996,
+    "h": "2073c46b915a",
+    "match": true
+   }
+  },
+  "shizuoka": {
+   "2019-06": {
+    "rows": 32,
+    "koho": 33,
+    "mo": 130,
+    "h": "9f2c75ee790d",
+    "match": null
+   },
+   "2019-08": {
+    "rows": 27,
+    "koho": 33,
+    "mo": 82,
+    "h": "1afbf95dca03",
+    "match": null
+   },
+   "2019-10": {
+    "rows": 32,
+    "koho": 37,
+    "mo": 123,
+    "h": "d8c75d3449e3",
+    "match": null
+   },
+   "2019-12": {
+    "rows": 26,
+    "koho": 27,
+    "mo": 78,
+    "h": "7f2e51801ef9",
+    "match": null
+   },
+   "2020-02": {
+    "rows": 29,
+    "koho": 32,
+    "mo": 81,
+    "h": "9c3d4727c7b5",
+    "match": null
+   },
+   "2020-04": {
+    "rows": 26,
+    "koho": 31,
+    "mo": 76,
+    "h": "6f0e24eca89d",
+    "match": null
+   },
+   "2020-06": {
+    "rows": 28,
+    "koho": 35,
+    "mo": 92,
+    "h": "319d36087b28",
+    "match": null
+   },
+   "2020-08": {
+    "rows": 33,
+    "koho": 43,
+    "mo": 88,
+    "h": "836b16c52d48",
+    "match": null
+   },
+   "2020-10": {
+    "rows": 29,
+    "koho": 42,
+    "mo": 94,
+    "h": "3fc13b6a4ebf",
+    "match": null
+   },
+   "2020-12": {
+    "rows": 33,
+    "koho": 44,
+    "mo": 69,
+    "h": "b67dfcdea858",
+    "match": null
+   },
+   "2021-02": {
+    "rows": 34,
+    "koho": 44,
+    "mo": 90,
+    "h": "de7c0febdae6",
+    "match": null
+   },
+   "2021-04": {
+    "rows": 35,
+    "koho": 46,
+    "mo": 71,
+    "h": "3d9248658c02",
+    "match": null
+   },
+   "2021-06": {
+    "rows": 36,
+    "koho": 44,
+    "mo": 85,
+    "h": "da68435cdaf1",
+    "match": null
+   },
+   "2021-08": {
+    "rows": 32,
+    "koho": 42,
+    "mo": 60,
+    "h": "55089bdc8b69",
+    "match": null
+   },
+   "2021-10": {
+    "rows": 34,
+    "koho": 39,
+    "mo": 79,
+    "h": "f2844c9d692c",
+    "match": null
+   },
+   "2021-12": {
+    "rows": 32,
+    "koho": 40,
+    "mo": 71,
+    "h": "d52d5c6c22aa",
+    "match": null
+   },
+   "2022-02": {
+    "rows": 30,
+    "koho": 34,
+    "mo": 88,
+    "h": "2f6bcf45c765",
+    "match": null
+   },
+   "2022-04": {
+    "rows": 28,
+    "koho": 35,
+    "mo": 78,
+    "h": "7d33ffab9f21",
+    "match": null
+   },
+   "2022-06": {
+    "rows": 27,
+    "koho": 34,
+    "mo": 76,
+    "h": "06bd50d5e40b",
+    "match": null
+   },
+   "2022-08": {
+    "rows": 30,
+    "koho": 39,
+    "mo": 81,
+    "h": "43753e0dc9ca",
+    "match": null
+   },
+   "2022-10": {
+    "rows": 27,
+    "koho": 38,
+    "mo": 74,
+    "h": "dc0e9ddc8318",
+    "match": null
+   },
+   "2022-12": {
+    "rows": 28,
+    "koho": 38,
+    "mo": 74,
+    "h": "d9f2ddba78f9",
+    "match": null
+   },
+   "2023-02": {
+    "rows": 36,
+    "koho": 41,
+    "mo": 79,
+    "h": "1386452f8d8f",
+    "match": null
+   },
+   "2023-04": {
+    "rows": 27,
+    "koho": 34,
+    "mo": 87,
+    "h": "f9023b18dc44",
+    "match": null
+   },
+   "2023-06": {
+    "rows": 26,
+    "koho": 29,
+    "mo": 81,
+    "h": "ce24e8aab102",
+    "match": null
+   },
+   "2023-08": {
+    "rows": 26,
+    "koho": 29,
+    "mo": 85,
+    "h": "9f58de8724a5",
+    "match": null
+   },
+   "2023-10": {
+    "rows": 24,
+    "koho": 28,
+    "mo": 64,
+    "h": "adc7554b0e54",
+    "match": null
+   },
+   "2023-12": {
+    "rows": 18,
+    "koho": 21,
+    "mo": 65,
+    "h": "d5d4e980ad48",
+    "match": null
+   },
+   "2024-02": {
+    "rows": 11,
+    "koho": 13,
+    "mo": 51,
+    "h": "3970de101714",
+    "match": null
+   },
+   "2024-04": {
+    "rows": 15,
+    "koho": 16,
+    "mo": 60,
+    "h": "be6d3877f56e",
+    "match": null
+   },
+   "2024-06": {
+    "rows": 14,
+    "koho": 14,
+    "mo": 70,
+    "h": "4371f06567c0",
+    "match": null
+   },
+   "2024-08": {
+    "rows": 19,
+    "koho": 23,
+    "mo": 93,
+    "h": "1ded43fae81e",
+    "match": null
+   },
+   "2024-10": {
+    "rows": 28,
+    "koho": 31,
+    "mo": 128,
+    "h": "14e4503ba586",
+    "match": null
+   },
+   "2024-12": {
+    "rows": 29,
+    "koho": 31,
+    "mo": 90,
+    "h": "588d4e608b7f",
+    "match": null
+   },
+   "2025-02": {
+    "rows": 30,
+    "koho": 32,
+    "mo": 103,
+    "h": "285898d4b538",
+    "match": null
+   },
+   "2025-04": {
+    "rows": 26,
+    "koho": 30,
+    "mo": 98,
+    "h": "397e9351a0b0",
+    "match": null
+   },
+   "2025-06": {
+    "rows": 22,
+    "koho": 24,
+    "mo": 106,
+    "h": "ca98bf476a52",
+    "match": null
+   },
+   "2025-08": {
+    "rows": 29,
+    "koho": 32,
+    "mo": 127,
+    "h": "3e42ea58b7b8",
+    "match": null
+   },
+   "2025-10": {
+    "rows": 28,
+    "koho": 32,
+    "mo": 83,
+    "h": "6f5e1e690690",
+    "match": null
+   },
+   "2025-12": {
+    "rows": 23,
+    "koho": 28,
+    "mo": 104,
+    "h": "34c095b01d93",
+    "match": null
+   },
+   "2026-02": {
+    "rows": 23,
+    "koho": 32,
+    "mo": 89,
+    "h": "3612bf1cac66",
+    "match": null
+   },
+   "2026-04": {
+    "rows": 28,
+    "koho": 36,
+    "mo": 97,
+    "h": "036d200c89c3",
+    "match": null
+   },
+   "2026-06": {
+    "rows": 34,
+    "koho": 42,
+    "mo": 98,
+    "h": "d4f0bf2b810a",
+    "match": null
+   },
+   "2026-08": {
+    "rows": 33,
+    "koho": 40,
+    "mo": 110,
+    "h": "066b918adad9",
+    "match": null
+   },
+   "2026-10": {
+    "rows": 31,
+    "koho": 36,
+    "mo": 120,
+    "h": "e21e036589e0",
+    "match": null
+   },
+   "2026-12": {
+    "rows": 37,
+    "koho": 40,
+    "mo": 95,
+    "h": "f1bf735b205f",
+    "match": null
+   }
+  },
+  "yokohama": {
+   "2022-04": {
+    "rows": 220,
+    "koho": 607,
+    "mo": 4540,
+    "h": "3897b28be897",
+    "match": true
+   },
+   "2022-10": {
+    "rows": 236,
+    "koho": 646,
+    "mo": 4875,
+    "h": "115ff60e6e32",
+    "match": true
+   },
+   "2023-04": {
+    "rows": 254,
+    "koho": 715,
+    "mo": 4857,
+    "h": "79b98c9d7cd0",
+    "match": true
+   },
+   "2023-10": {
+    "rows": 258,
+    "koho": 887,
+    "mo": 4781,
+    "h": "37cfe357e9ad",
+    "match": true
+   },
+   "2024-04": {
+    "rows": 249,
+    "koho": 650,
+    "mo": 4388,
+    "h": "c2b2ed5d5dc0",
+    "match": true
+   },
+   "2024-10": {
+    "rows": 246,
+    "koho": 753,
+    "mo": 4452,
+    "h": "09de16aa4781",
+    "match": true
+   },
+   "2025-04": {
+    "rows": 229,
+    "koho": 503,
+    "mo": 4139,
+    "h": "7165a657b9d8",
+    "match": true
+   },
+   "2025-10": {
+    "rows": 234,
+    "koho": 501,
+    "mo": 4950,
+    "h": "eae204cde883",
+    "match": true
+   },
+   "2026-04": {
+    "rows": 267,
+    "koho": 532,
+    "mo": 4799,
+    "h": "0beb662930e5",
+    "match": true
+   }
+  },
+  "kobe": {
+   "2024-05": {
+    "rows": 175,
+    "koho": 175,
+    "mo": 2170,
+    "h": "d6bdf05f2cb5",
+    "match": true
+   },
+   "2024-08": {
+    "rows": 198,
+    "koho": 198,
+    "mo": 2464,
+    "h": "b83c4a41fdbe",
+    "match": true
+   },
+   "2024-11": {
+    "rows": 185,
+    "koho": 185,
+    "mo": 2620,
+    "h": "4b92817c1d40",
+    "match": true
+   },
+   "2025-02": {
+    "rows": 172,
+    "koho": 172,
+    "mo": 2247,
+    "h": "30e7df711a28",
+    "match": true
+   },
+   "2025-05": {
+    "rows": 205,
+    "koho": 205,
+    "mo": 2332,
+    "h": "0bef206cd9ef",
+    "match": true
+   },
+   "2025-08": {
+    "rows": 200,
+    "koho": 200,
+    "mo": 2342,
+    "h": "bfd8a506be90",
+    "match": true
+   },
+   "2025-11": {
+    "rows": 198,
+    "koho": 198,
+    "mo": 2141,
+    "h": "3a5ec1da1c44",
+    "match": true
+   },
+   "2026-02": {
+    "rows": 202,
+    "koho": 202,
+    "mo": 2434,
+    "h": "18cadac51712",
+    "match": true
+   },
+   "2026-05": {
+    "rows": 306,
+    "koho": 306,
+    "mo": 2650,
+    "h": "51b3b89e607b",
+    "match": true
+   },
+   "2026-08": {
+    "rows": 303,
+    "koho": 303,
+    "mo": 2693,
+    "h": "a86d91689980",
+    "match": true
+   },
+   "2026-11": {
+    "rows": 280,
+    "koho": 280,
+    "mo": 2621,
+    "h": "443ce2e1fa3b",
+    "match": true
+   }
+  },
+  "sagamihara": {
+   "2019-05": {
+    "rows": 49,
+    "koho": 61,
+    "mo": 496,
+    "h": "e3740e298ef6",
+    "match": true
+   },
+   "2020-05": {
+    "rows": 41,
+    "koho": 59,
+    "mo": 493,
+    "h": "77e11bc1b1f5",
+    "match": false
+   },
+   "2020-11": {
+    "rows": 33,
+    "koho": 50,
+    "mo": 499,
+    "h": "2ae53ccce032",
+    "match": true
+   },
+   "2021-05": {
+    "rows": 35,
+    "koho": 45,
+    "mo": 401,
+    "h": "bf91bd8082f2",
+    "match": false
+   },
+   "2021-11": {
+    "rows": 34,
+    "koho": 39,
+    "mo": 399,
+    "h": "46c9b145192d",
+    "match": true
+   },
+   "2022-05": {
+    "rows": 28,
+    "koho": 40,
+    "mo": 497,
+    "h": "602e3973c58b",
+    "match": true
+   },
+   "2023-05": {
+    "rows": 35,
+    "koho": 43,
+    "mo": 542,
+    "h": "dec9e4f23698",
+    "match": true
+   },
+   "2023-11": {
+    "rows": 26,
+    "koho": 42,
+    "mo": 583,
+    "h": "a97dfe7cc9cc",
+    "match": false
+   },
+   "2024-05": {
+    "rows": 46,
+    "koho": 81,
+    "mo": 689,
+    "h": "0f739603d4c2",
+    "match": false
+   },
+   "2024-11": {
+    "rows": 48,
+    "koho": 84,
+    "mo": 694,
+    "h": "21c57036f467",
+    "match": true
+   },
+   "2025-05": {
+    "rows": 41,
+    "koho": 72,
+    "mo": 479,
+    "h": "f49e48ee340b",
+    "match": false
+   },
+   "2025-11": {
+    "rows": 62,
+    "koho": 92,
+    "mo": 758,
+    "h": "3b8930e31e58",
+    "match": false
+   },
+   "2026-05": {
+    "rows": 37,
+    "koho": 61,
+    "mo": 489,
+    "h": "b896178d6f88",
+    "match": false
+   }
+  }
+ }
+}

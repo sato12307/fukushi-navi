@@ -225,6 +225,8 @@ ${peekList.slice(0, PEEK_ROWS).map((h) => `    ${hrow(h)}`).join('\n')}
     price: PRICE, city: C.city, rounds: F.rounds, minN: MIN_N, suki: SUKI,
     sukiN: num(F.suki), bureN: F.buread, enoughN: num(F.enough), key: C.key,
     axis: C.axis.label, only: C.only || `${C.city}営住宅だけ`, minU: U, boshu: BOSHU,
+    // ★2026-12-15 売り物のデータがいつまでのものかを、回の数と一緒に必ず書く（古いデータのまま「定期募集12回」とだけ書いていた）
+    range: RANGE, dataNote: C.dataNote,
     shikaku: C.shikaku || '市内在住・収入基準など', notIn: C.notIn || '都道府県営住宅や他市の市営住宅', guideOrg: C.guideOrg || C.city,
     // ★索引に「条件で絞る」が付く市（横浜）だけ、売り場の中身の説明に1行足す（offer-block は市ごとの if を持たない）
     extraLi: C.filter ? `<li>索引は<strong>条件で絞れます</strong>（単身で申し込めるか・募集区分（一般世帯向・子育て・高齢単身者用・高齢二人世帯向など）・区。エレベーターの印は付いている申込先にだけ表示）</li>` : '',
@@ -390,7 +392,7 @@ ${OPEN ? '' : EVWARN}
 </html>
 `)
   else write(`${C.key}/moushikomisaki/index.html`, page({
-    title: `${C.city}営住宅の申込先ごとの一覧（${PRICE}円）｜${BOSHU}${F.rounds}回の実測｜フクシル`,
+    title: `${C.city}営住宅の申込先ごとの一覧（${PRICE}円）｜${RANGE}の${BOSHU}${F.rounds}回の実測｜フクシル`,
     desc: `${C.city}営住宅の${C.doc || '応募状況表'}${F.rounds}回分を申込先ごとに名寄せし、倍率の中央値で「毎回すいている申込先」${num(F.suki)}件を選り分けた一覧です。${C.axis.label}ごとの相場と混んでいる申込先の実名は無料。${PRICE}円。`,
     canonical: `/${C.key}/moushikomisaki/`, depth: 2,
     // ★buy.js に県営（saitama-ken・aichi-ken・osaka-fu）を足した版。古い版がキャッシュから出ると、買うボタンが P[] に無く動かない
@@ -398,7 +400,7 @@ ${OPEN ? '' : EVWARN}
     buyVer: '20261001a',
     body: `  <p class="breadcrumb"><a href="../../index.html">トップ</a> ＞ <a href="../">${esc(C.freeTitle || `${C.city}営住宅 申込先えらび`)}</a> ＞ 申込先ごとの一覧</p>
   <h1>${esc(C.city)}営住宅の申込先ごとの一覧</h1>
-  <p class="updated">最終更新：${READ_AT} ／ 出典＝${esc(C.pub || C.city)}が公表する${esc(C.doc || '応募状況表')}${F.rounds}回分の読み取り</p>
+  <p class="updated">最終更新：${READ_AT} ／ 出典＝${esc(C.pub || C.city)}が公表する${esc(C.doc || '応募状況表')}${F.rounds}回分（${RANGE}）の読み取り</p>
   <p class="lead"><a href="../">${esc(C.freeTitle || `${C.city}営住宅で毎回すいている申込先はどこか`)}</a>のページで、${esc(C.axis.label)}ごとの相場と混んでいる申込先の実名は<strong>全部無料で読めます</strong>。ここで売っているのは、その先＝申込先を1つに決めるための一覧だけです。</p>
 ${offerKoeiSell({ up: '../../', peek: PEEK, facts })}
   <p class="note">内容の誤りを見つけられた場合は contact@fukushiru.com までご連絡ください。訂正します。</p>`,

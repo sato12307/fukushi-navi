@@ -1,5 +1,5 @@
 {
- "checked": "2026-10-01",
+ "checked": "2026-12-15",
  "page": "https://shiga-kenei.com/guide/index.html",
  "rounds": [
   {
@@ -527,7 +527,7 @@
    "kai": "令和8年度第3回定期募集",
    "used": true,
    "file": "https://shiga-kenei.com/common/media/r08_3.pdf",
-   "kekkaFile": null,
+   "kekkaFile": "https://shiga-kenei.com/common/media/r08_3_kekka.pdf",
    "fileLastModified": "Thu, 17 Sep 2026 06:18:19 GMT",
    "rows": 29,
    "koho": 33,
@@ -535,7 +535,12 @@
    "match": true,
    "lotteryRows": 25,
    "lotteryKoho": 28,
-   "kekka": null
+   "kekka": {
+    "absentRows": 10,
+    "singleRows": 5,
+    "lotteryRows": 10,
+    "absentKoho": 13
+   }
   }
  ],
  "note": "回ごとの募集戸数（空家一覧表の合計と一致）と、抽選結果表に載った住戸の数。行ごとの値は公開しない。"

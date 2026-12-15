@@ -1,6 +1,6 @@
 {
  "_doc": "市営住宅の募集回ごとの回全体の倍率（応募者数÷募集戸数）。公表の合計と当方の読み取りが1件まで合った回だけ。作り方は scripts/koei-suii-lib.mjs。推計は持たない。",
- "updated": "2026-10-04",
+ "updated": "2026-12-15",
  "hub": "/koei/bairitsu-suii/",
  "cities": [
   {
@@ -314,6 +314,13 @@
      "koho": 160,
      "mo": 1682,
      "bairitsu": 10.5
+    },
+    {
+     "round": "2026-09",
+     "label": "令和8年9月",
+     "koho": 256,
+     "mo": 1996,
+     "bairitsu": 7.8
     }
    ],
    "dropped": [
@@ -359,17 +366,17 @@
     }
    ],
    "stats": {
-    "n": 21,
+    "n": 22,
     "first": "令和元年6月",
-    "last": "令和8年6月",
-    "min": 8.2,
-    "minAt": "令和3年12月",
+    "last": "令和8年9月",
+    "min": 7.8,
+    "minAt": "令和8年9月",
     "max": 19,
     "maxAt": "令和3年3月",
-    "med": 11.6,
-    "latest": 10.5
+    "med": 11.5,
+    "latest": 7.8
    },
-   "allRounds": 29
+   "allRounds": 30
   },
   {
    "key": "sagamihara",
@@ -486,7 +493,7 @@
    "rounds": [],
    "dropped": [],
    "stats": null,
-   "allRounds": 44
+   "allRounds": 46
   },
   {
    "key": "kobe",
@@ -500,7 +507,7 @@
    "rounds": [],
    "dropped": [],
    "stats": null,
-   "allRounds": 10
+   "allRounds": 11
   },
   {
    "key": "sapporo",

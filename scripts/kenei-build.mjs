@@ -46,7 +46,15 @@ for (const r of SA.rounds) {
     if (bai(r.types[k].moushikomi, r.types[k].koho) !== v.bairitsu) die(`埼玉 ${r.round} ${k}：計算した倍率が公社の ${v.bairitsu} と合わない`)
   }
 }
+// ★2026-12-15 令和8年度の2回（画像だけのPDF）は、管理事務所・支所ごとの合計行だけを目で読んで入れた（totalsOnly）。
+//   一般と福祉枠には分けない（第1回は行ごとの（福祉）の印を読んでいない・第2回から部屋ごとの募集で区別が無い）。
+//   照合は「応募÷戸数を小数1けたに丸めた値が、表に印刷された倍率と一致する」こと。合わなければ止める。
 for (const r of AI.rounds) {
+  if (r.totalsOnly) {
+    if (r.ippan || r.fukushi) die(`愛知 ${r.round}：合計行だけの回に一般・福祉枠の数が入っている`)
+    for (const s of r.sections) if (Math.round((s.oubo / s.koho) * 10) / 10 !== Number(s.printedBairitsu)) die(`愛知 ${r.round} ${s.sec}：${s.oubo}÷${s.koho} が表の倍率 ${s.printedBairitsu} と合わない`)
+    continue
+  }
   if (r.ippan.koho + r.fukushi.koho !== sum(r.sections, (s) => s.koho) || r.ippan.oubo + r.fukushi.oubo !== sum(r.sections, (s) => s.oubo)) die(`愛知 ${r.round}：一般＋福祉枠が合計行の和と合わない`)
 }
 
@@ -66,10 +74,10 @@ const write = (dir, html) => {
 // ── 有料の一覧への案内（冒頭の1行・混んでいる申込先・申込先ごとの一覧へのリンク）────────────────
 // ★「混んでいる申込先の実名は上に全部出しています」と案内の文が言うので、混んでいる申込先の表は案内より上に置く。
 const sellParts = (key) => {
-  const { C, F, konde } = load(key)
+  const { C, F, konde, RANGE } = load(key)
   const U = C.byRounds ? '回' : '件'
   const BOSHU = C.boshu || '定期募集'
-  const facts = { price: PRICE, city: C.city, rounds: F.rounds, minN: MIN_N, suki: SUKI, sukiN: num(F.suki), bureN: F.buread, enoughN: num(F.enough), key: C.key, axis: C.axis.label, only: C.only || `${C.city}営住宅だけ`, minU: U, boshu: BOSHU }
+  const facts = { price: PRICE, city: C.city, rounds: F.rounds, minN: MIN_N, suki: SUKI, sukiN: num(F.suki), bureN: F.buread, enoughN: num(F.enough), key: C.key, axis: C.axis.label, only: C.only || `${C.city}営住宅だけ`, minU: U, boshu: BOSHU, range: RANGE, dataNote: C.dataNote }
   const fields = C.cols.map(([f]) => f)
   const axisField = fields.find((f) => konde.every((h) => h[f] === h.axis))
   if (!axisField) die(`${C.city}：軸の欄が名寄せの鍵に無い（混んでいる申込先の表が作れない）`)
@@ -89,7 +97,8 @@ ${top.map((h) => `  <tr><td>${esc(h[axisField])}</td><td>${esc(h[nameField])}${r
   <p class="note">中央値・最高は、その申込先の各回の倍率（申込÷募集戸数）から当方が計算したものです。「観測」は募集の件数で、募集回の数ではありません。</p>`
   const leafHtml = `  <h2 id="pack">申込先ごとの一覧（${PRICE}円）</h2>
   <p class="offer-lead"><strong>申込書に書けるのは1回につき1つ</strong>です。${esc(C.axis.label)}ごとの相場が分かっても、最後は申込先を1つに決めることになります。そこだけは申込先ごとの実測が要ります。</p>
-${offerKoeiLeaf({ facts, up: '../' })}`
+${C.dataNote ? `  <p class="note"><strong>データの時点：</strong>${C.dataNote}</p>
+` : ''}${offerKoeiLeaf({ facts, up: '../' })}`
   return { jump: jumpKoei({ ...facts, up: '../' }), konde: kondeHtml, leaf: leafHtml }
 }
 
@@ -170,42 +179,50 @@ function aichi () {
   const R = [...AI.rounds].sort((a, b) => b.round.localeCompare(a.round))
   const first = R[R.length - 1], latest = R[0], N = R.length
   const S = sellParts('aichi-ken')
-  const tot = (r) => ({ koho: r.ippan.koho + r.fukushi.koho, oubo: r.ippan.oubo + r.fukushi.oubo })
+  // ★2026-12-15 全体（応募÷戸数）は合計行から出す。一般／福祉枠の比べは、分けて数えられた回（split）だけで行う
+  const tot = (r) => (r.totalsOnly ? { koho: sum(r.sections, (s) => s.koho), oubo: sum(r.sections, (s) => s.oubo) } : { koho: r.ippan.koho + r.fukushi.koho, oubo: r.ippan.oubo + r.fukushi.oubo })
   const [aMin, aMax] = minmax(R.map((r) => tot(r).oubo / tot(r).koho))
-  // 文の前提：最新の年度の回はすべて一般のほうが高い／それより前の年度は福祉枠のほうが高い回が多い
-  const fy = latest.round.slice(0, 4)
-  const cur = R.filter((r) => r.round.startsWith(fy)), past = R.filter((r) => !r.round.startsWith(fy))
+  const SP = R.filter((r) => !r.totalsOnly), TO = R.filter((r) => r.totalsOnly)
+  // 文の前提：分けて数えられた回のうち、いちばん新しい年度の回はすべて一般のほうが高い／それより前の年度は福祉枠のほうが高い回が多い
+  const fy = SP[0].round.slice(0, 4)
+  const cur = SP.filter((r) => r.round.startsWith(fy)), past = SP.filter((r) => !r.round.startsWith(fy))
   const cmp = (r) => Math.sign(Number(bai(r.fukushi.oubo, r.fukushi.koho)) - Number(bai(r.ippan.oubo, r.ippan.koho)))
-  const curIppan = cur.every((r) => cmp(r) < 0)
+  const curIppan = cur.length > 0 && cur.every((r) => cmp(r) < 0)
   const pastF = past.filter((r) => cmp(r) > 0).length, pastEq = past.filter((r) => cmp(r) === 0).length
-  const trend = curIppan && pastF > past.length / 2
-    ? `${FY(first.round)}〜${FY(past[0].round)}の${past.length}回は、福祉枠のほうが高い回が${pastF}回${pastEq ? `（同じが${pastEq}回）` : ''}でした。それが${FY(latest.round)}の${cur.length}回は、どれも一般のほうが高くなっています。`
+  const trend = curIppan && past.length && pastF > past.length / 2
+    ? `一般と福祉枠を分けて数えられた${SP.length}回のうち、${FY(SP[SP.length - 1].round)}〜${FY(past[0].round)}の${past.length}回は、福祉枠のほうが高い回が${pastF}回${pastEq ? `（同じが${pastEq}回）` : ''}でした。それが${FY(cur[0].round)}の${cur.length}回は、どれも一般のほうが高くなっています。`
     : ''
-  // 管理事務所・支所ごと：最新の年度の回の合計
-  const secNames = [...new Set(cur.flatMap((r) => r.sections.map((s) => s.sec)))]
+  if (TO.some((r) => r.round < SP[0].round)) die('愛知：合計行だけの回が、分けて数えた回より古い。文の前提を見直す')
+  // 管理事務所・支所ごと：いちばん新しい年度の回の合計（合計行だけの回も使える）
+  const lfy = latest.round.slice(0, 4)
+  const lcur = R.filter((r) => r.round.startsWith(lfy))
+  const secNames = [...new Set(lcur.flatMap((r) => r.sections.map((s) => s.sec)))]
   const secRows = secNames.map((sec) => {
-    const xs = cur.map((r) => r.sections.find((s) => s.sec === sec)).filter(Boolean)
+    const xs = lcur.map((r) => r.sections.find((s) => s.sec === sec)).filter(Boolean)
     return { sec, koho: sum(xs, (s) => s.koho), oubo: sum(xs, (s) => s.oubo), k: xs.length }
   })
-  if (secRows.some((s) => s.k !== cur.length)) die('愛知：最新の年度の回で、管理事務所・支所の顔ぶれがそろっていない。表の作り方を見直す')
+  if (secRows.some((s) => s.k !== lcur.length)) die('愛知：最新の年度の回で、管理事務所・支所の顔ぶれがそろっていない。表の作り方を見直す')
   const secLabel = (s) => s.replace(/^名古屋尾張住宅管理事務所（(.+)）$/, '$1<br><small>名古屋尾張住宅管理事務所</small>')
-  const title = `愛知県営住宅の倍率｜定期募集の回ごと・一般と福祉枠（${WAN(first.round)}〜${WAN(latest.round)}の${N}回）｜フクシル`
-  const desc = `愛知県営住宅の定期募集${N}回ぶんの抽選結果表を集計し、回ごとに一般と福祉枠の倍率（応募者数÷募集戸数）を並べました。全体は${aMin.toFixed(2)}〜${aMax.toFixed(2)}倍。管理事務所・支所ごとの倍率も出しています。`
-  const rowsHtml = R.map((r) => { const t = tot(r); return `  <tr><th scope="row">${WAN(r.round)}</th>${cell(t.oubo, t.koho, '人')}${cell(r.ippan.oubo, r.ippan.koho, '人')}${cell(r.fukushi.oubo, r.fukushi.koho, '人')}</tr>` }).join('\n')
+  const title = `愛知県営住宅の倍率｜定期募集の回ごと（${WAN(first.round)}〜${WAN(latest.round)}の${N}回・うち${SP.length}回は一般と福祉枠）｜フクシル`
+  const desc = `愛知県営住宅の定期募集${N}回ぶんの抽選結果表を集計し、回ごとの倍率（応募者数÷募集戸数）を並べました。全体は${aMin.toFixed(2)}〜${aMax.toFixed(2)}倍。${SP.length}回は一般と福祉枠に分け、管理事務所・支所ごとの倍率も出しています。`
+  const why = (r) => (r.split === 'none' ? '部屋ごとの募集に変わり、表に一般・福祉枠の区別が無いため' : '画像だけのPDFで、行ごとの（福祉）の印までは読んでいないため')
+  const dash = (r) => `<td class="num" colspan="2"><small>—<br>${why(r)}</small></td>`
+  const cellR = (r, t) => (r.unit === '部屋' ? `<td class="num"><strong>${bai(t.oubo, t.koho)}倍</strong><br><small>${n(t.koho)}部屋・${n(t.oubo)}人</small></td>` : cell(t.oubo, t.koho, '人'))
+  const rowsHtml = R.map((r) => { const t = tot(r); return `  <tr><th scope="row">${WAN(r.round)}${r.unit === '部屋' ? '<br><small>部屋ごとの募集</small>' : ''}</th>${cellR(r, t)}${r.totalsOnly ? dash(r) : `${cell(r.ippan.oubo, r.ippan.koho, '人')}${cell(r.fukushi.oubo, r.fukushi.koho, '人')}`}</tr>` }).join('\n')
   const secHtml = secRows.map((s) => `  <tr><th scope="row">${secLabel(esc(s.sec))}</th>${cell(s.oubo, s.koho, '人')}</tr>`).join('\n')
   const links = R.map((r) => `<a href="${esc(r.file)}" rel="nofollow">${WAN(r.round)}</a>`).join('・')
-  const sk = AI.skipped[0]
+  const toNames = TO.slice().reverse().map((r) => WAN(r.round)).join('・')
   const body = `  <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ <a href="../articles/koei-jutaku-bairitsu.html">公営住宅</a> ＞ 愛知県営住宅の倍率</p>
   <h1>愛知県営住宅の倍率（定期募集の回ごと・一般と福祉枠）</h1>
   <p class="updated">最終確認：${esc(AI.checked)} ／ 愛知県住宅供給公社が公表している抽選結果表（${N}回）から計算</p>
 
   <p class="lead">愛知県営住宅の定期募集は年3回です。公社は回ごとに抽選結果表（住宅ごとの募集戸数・応募者数・倍率）を公表しています。
-  ${WAN(first.round)}から${WAN(latest.round)}までの${N}回を集め、<strong>回ごとに一般と福祉枠に分けた倍率（応募者数の合計÷募集戸数の合計）</strong>にしました。管理事務所・支所ごとの倍率も出しています。</p>
+  ${WAN(first.round)}から${WAN(latest.round)}までの${N}回を集め、<strong>回ごとの倍率（応募者数の合計÷募集戸数の合計）</strong>にしました。${WAN(SP[SP.length - 1].round)}〜${WAN(SP[0].round)}の${SP.length}回は<strong>一般と福祉枠に分けて</strong>います。管理事務所・支所ごとの倍率も出しています。</p>
 
   <div class="callout point"><p><span class="tag">要点</span>全体の倍率は、${N}回とも<strong>${aMin.toFixed(2)}〜${aMax.toFixed(2)}倍</strong>の間でした。${trend}</p></div>
 
   <div class="callout warn"><p><span class="tag">2026年9月の募集から変わりました</span>令和8年度第2回（2026年9月受付）から、<strong>部屋ごとの募集</strong>に変わりました。福祉枠に当たる世帯は、事故住宅を除くすべての一般世帯向住宅に申し込めます（福祉枠で申し込むと、抽選番号が2つ届きます）。
-  このため、下の表の「一般」と「福祉枠」の倍率は、これからの回とはそのままは比べられません。</p></div>
+  このため、この回からは一般と福祉枠を分けて数えられません（下の表は「—」）。${WAN(SP[0].round)}までの「一般」と「福祉枠」の倍率は、これからの回とはそのままは比べられません。</p></div>
 
 ${S.jump}
 
@@ -216,16 +233,16 @@ ${S.jump}
   <tbody>
 ${rowsHtml}
   </tbody></table></div>
-  <p class="note">倍率は応募者数÷募集戸数です（公社の抽選結果表の倍率も同じ計算です）。福祉枠の数は、抽選結果表で（福祉）の印がついた行を足したものです。</p>
+  <p class="note">倍率は応募者数÷募集戸数です（公社の抽選結果表の倍率も同じ計算です）。福祉枠の数は、抽選結果表で（福祉）の印がついた行を足したものです。${toNames}は、管理事務所・支所ごとの合計行から出した全体の倍率だけです（部屋ごとの募集の回は、募集戸数の代わりに部屋数）。</p>
 
-  <h2>管理事務所・支所ごとの倍率（${FY(latest.round)}の${cur.length}回の合計）</h2>
+  <h2>管理事務所・支所ごとの倍率（${FY(latest.round)}の${lcur.length}回の合計）</h2>
   <div class="table-wrap">
   <table class="grid">
   <thead><tr><th>管理事務所・支所</th><th class="num">倍率</th></tr></thead>
   <tbody>
 ${secHtml}
   </tbody></table></div>
-  <p class="note">抽選結果表は、住宅を受け持つ管理事務所・支所ごとに分かれています。数字は、その合計行を${cur.length}回ぶん足したものです。管理事務所・支所の一覧は、申込案内書の49・50ページにあります。</p>
+  <p class="note">抽選結果表は、住宅を受け持つ管理事務所・支所ごとに分かれています。数字は、その合計行を${lcur.length}回ぶん足したものです${lcur.some((r) => r.unit === '部屋') ? '（部屋ごとの募集の回は、1部屋を1戸として足しています）' : ''}。管理事務所・支所の一覧は、申込案内書の49・50ページにあります。</p>
 
 ${S.konde}
 
@@ -234,11 +251,12 @@ ${S.leaf}
   <h2>表の読み方</h2>
   <ul>
   <li>応募が募集戸数に満たなかった住宅は、抽選日のあとに追加募集が行われます（申込案内書）。</li>
-  <li>${WAN(sk.round)}の抽選結果表は、文字の入っていない画像だけのPDFです。こちらで読み取った数が、公表の合計と合わない地区がありました。そのため表には入れていません（<a href="${esc(sk.file)}" rel="nofollow">原本</a>）。</li>
+  <li>${toNames}の抽選結果表は、文字の入っていない画像だけのPDFです。管理事務所・支所ごとの<strong>合計の行だけ</strong>を目で読んで入れました。住宅（部屋）ごとの行は読んでいないので、下の「混んでいる申込先」と申込先ごとの一覧には入っていません（原本：${TO.slice().reverse().map((r) => `<a href="${esc(r.file)}" rel="nofollow">${WAN(r.round)}</a>`).join('・')}）。</li>
+  <li>部屋ごとの募集の回の抽選結果表では、部屋ごとの「倍率」の欄が福祉枠の申込みを抽選番号2つで数えています（応募者5人で8.0倍など）。ここでは合計の行の「応募者数÷部屋数」（公社が合計の行に書いている倍率と同じ）を使っています。合計の行の下には公社の注記「（単身者含むため）」があります。</li>
   </ul>
 
   <h2>数字の確かめ方</h2>
-  <p>${N}回とも、読み取った行の和が、抽選結果表にある管理事務所・支所ごとの合計行と一の位まで合うことを確かめています。</p>
+  <p>${WAN(SP[SP.length - 1].round)}〜${WAN(SP[0].round)}の${SP.length}回は、読み取った行の和が、抽選結果表にある管理事務所・支所ごとの合計行と一の位まで合うことを確かめています。${toNames}は合計行だけを目で読み、${TO.length}回・${sum(TO, (r) => r.sections.length)}か所すべてで、応募者数÷募集戸数（部屋数）を小数1けたにした値が、表に印刷された倍率と一致することを確かめています。</p>
 
   <div class="sources">
   <h2>出典</h2>
@@ -406,6 +424,7 @@ function shiga () {
   const D = loadFrom(C), F = D.F
   const W = C.wa
   const R = [...SG.rounds].sort((a, b) => b.round.localeCompare(a.round))
+  // ★2026-12-15 未反映の回を「公表前」と書かない（公表されたあとも残って嘘になった：第3回は10月に公表済みなのに12月まで「公表前」）
   const done = R.filter((l) => l.kekka)
   const first = R[R.length - 1], latest = R[0], N = R.length
   const lotK = sum(done, (l) => l.lotteryKoho), absK = sum(done, (l) => l.kekka.absentKoho)
@@ -423,7 +442,7 @@ function shiga () {
   })
   const rowsHtml = R.map((l) => {
     const k = l.kekka
-    return `  <tr><th scope="row">${W(l.round)}</th><td class="num">${n(l.koho)}戸</td>${k ? `<td class="num"><strong>${n(k.absentKoho)}戸</strong><br><small>${l.lotteryKoho}戸中・${Math.round((k.absentKoho / l.lotteryKoho) * 100)}%</small></td><td class="num">${n(k.singleRows)}件</td>` : '<td class="num" colspan="2"><small>抽選結果の公表前</small></td>'}</tr>`
+    return `  <tr><th scope="row">${W(l.round)}</th><td class="num">${n(l.koho)}戸</td>${k ? `<td class="num"><strong>${n(k.absentKoho)}戸</strong><br><small>${l.lotteryKoho}戸中・${Math.round((k.absentKoho / l.lotteryKoho) * 100)}%</small></td><td class="num">${n(k.singleRows)}件</td>` : `<td class="num" colspan="2"><small>抽選結果はまだ集計に入れていません<br>（<a href="${esc(SG.page || 'https://shiga-kenei.com/')}" rel="nofollow">管理センターのページ</a>で公表されていないかご確認ください）</small></td>`}</tr>`
   }).join('\n')
   const title = `滋賀県営住宅の倍率と、毎回すいている申込先（定期募集${N}回の実測・無料）｜フクシル`
   const desc = `滋賀県営住宅の定期募集${N}回ぶん（${W(first.round)}〜${W(latest.round)}）の空家一覧表と抽選結果表を読み取り、団地ごとの前回倍率を名寄せしました。${MIN_N}回以上の募集で倍率が分かった申込先${num(F.enough)}件のうち${num(F.suki)}件は倍率の中央値が${SUKI}倍未満。抽選のある住戸の${pctAbs}%は、抽選結果表に1人も載りませんでした。`

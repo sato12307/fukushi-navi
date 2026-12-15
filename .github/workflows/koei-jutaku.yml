@@ -8,13 +8,17 @@ name: 公営住宅倍率の再生成
 on:
   schedule:
     - cron: "0 21 1 * *"   # 毎月1日 21:00 UTC = 翌 06:00 JST
+    - cron: "40 21 * * 1"  # 毎週月曜 21:40 UTC = 火曜 06:40 JST（5市の新しい回の取り込み＝refresh だけ）
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write   # 最後に pages.yml を起こす（GITHUB_TOKEN の push では pages.yml が起きない）
 
 jobs:
   build:
+    # 月次の器は月1回（毎週の cron では動かさない）
+    if: github.event_name != 'schedule' || github.event.schedule == '0 21 1 * *'
     runs-on: ubuntu-latest   # 公開リポジトリは GitHub-hosted が無料。自宅の runner に載せると節約にならず、外から来るコードを自宅で走らせる危険だけが増えるので戻した（2026-10-25）
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +45,8 @@ jobs:
         run: node scripts/toei-check.mjs
 
       - name: 変更があればコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,4 +57,61 @@ jobs:
             git commit -m "chore: 公営住宅倍率を再生成 [skip ci]"
             git pull --rebase -X theirs origin ${{ github.ref_name }} || true
             git push || { git pull --rebase -X theirs origin ${{ github.ref_name }}; git push; }
+            # ★2026-12-15 それまでは [skip ci] のコミットだけで配信を起こしておらず、次に誰かが push するまで本番に出ていなかった
+            gh workflow run pages.yml --ref ${{ github.ref_name }}
+          fi
+
+  # ── 5市（川崎・静岡・横浜・神戸・相模原）の新しい回を取り込む（2026-12-15〜）────────────────
+  #   scripts/koei-refresh.mjs --ci。それまでは取り込みが手作業のままで、面が9〜10月の回で止まっていた。
+  #   ・「増えたか」はコミットしてある台帳 data/koei-refresh-ledger.json と比べる（生データは .gitignore で CI に無い）。
+  #   ・台帳にある回の読み取りが変わったら（PyMuPDF の版の違いなど）、面を1枚も作らずに止める。
+  #     PyMuPDF は 2 未満に留める（手元の 2.0 で相模原の過去回の読み取りが変わった＝台帳は 1.x で読んだもの）。
+  #   ・有料の市（静岡）は CI では出さない（有料資料を KV に入れるのは手元だけ）。新しい回があれば警告を出す。
+  refresh:
+    needs: build
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: koei-refresh
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 読み取りの道具
+        run: pip install --quiet "pymupdf>=1.24,<2"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # 取ったPDFは次の回に使い回す（出典のサーバに毎週全部を取りに行かない）
+      - name: PDF の置き場を戻す
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/kawasaki
+            .cache/shizuoka
+            .cache/yokohama
+            .cache/kobe
+            .cache/sagamihara
+          key: koei-refresh-${{ github.run_id }}
+          restore-keys: koei-refresh-
+      - name: 新しい回を取り込んで面を作り直す
+        run: node scripts/koei-refresh.mjs --ci
+      - name: 変更があればコミットして配信を起こす
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- kawasaki yokohama kobe sagamihara shizuoka koei articles data/koei-suii.json data/koei-refresh-ledger.json data/koei-cities.json sitemap.xml
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -q -m "chore(koei): 5市の新しい回を取り込んだ $(TZ=Asia/Tokyo date +%F)"
+            git pull --rebase -X theirs origin ${{ github.ref_name }}
+            git push origin HEAD:${{ github.ref_name }}
+            gh workflow run pages.yml --ref ${{ github.ref_name }}
           fi

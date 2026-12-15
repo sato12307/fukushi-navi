@@ -1,18 +1,11 @@
 {
- "_doc": "愛知県営住宅の定期募集・回ごとの募集戸数と応募者数（一般／福祉枠、管理事務所・支所ごとの合計行）（2026-09-29・ユーザー裁定 v280 #171）。愛知県住宅供給公社が公表する「抽選結果表」のうち文字の入ったPDFの12回だけ。福祉枠の数は（福祉）の印のある行の和。行の和が節ごとの合計行と一の位まで合うことを確かめたもの（うち11回は、別に書いた読み取りでも一般・福祉枠の数まで一致）。2026年度第1回は画像だけのPDFで、読み取りが公表の合計と合わない節があったため載せない。",
- "checked": "2026-09-29",
+ "_doc": "愛知県営住宅の定期募集・回ごとの募集戸数と応募者数（一般／福祉枠、管理事務所・支所ごとの合計行）（2026-09-29・ユーザー裁定 v280 #171）。愛知県住宅供給公社が公表する「抽選結果表」のうち文字の入ったPDFの12回だけ。福祉枠の数は（福祉）の印のある行の和。行の和が節ごとの合計行と一の位まで合うことを確かめたもの（うち11回は、別に書いた読み取りでも一般・福祉枠の数まで一致）。2026年度第1回・第2回は画像だけのPDFなので、管理事務所・支所ごとの合計行だけを目で読んで入れた（倍率が印刷の値と一致することを確認・一般と福祉枠は分けない）（2026-12-15）。",
+ "checked": "2026-12-15",
  "page": "https://www.aichi-kousha.or.jp/prefectural/additional/result/",
  "guide": {
   "url": "https://www.aichi-kousha.or.jp/prefectural/uploads/260804_regular_guide.pdf",
   "label": "2026年度第2回 定期募集の申込案内書"
  },
- "skipped": [
-  {
-   "round": "2026-1",
-   "file": "https://www.aichi-kousha.or.jp/prefectural/additional/result/uploads/0e643b6867ae79dc87843f3a598df016f363f1e3.pdf",
-   "why": "画像だけのPDF"
-  }
- ],
  "rounds": [
   {
    "round": "2022-1",
@@ -714,6 +707,138 @@
      "sec": "東三河支所",
      "koho": 38,
      "oubo": 112
+    }
+   ]
+  },
+  {
+   "round": "2026-1",
+   "file": "https://www.aichi-kousha.or.jp/prefectural/additional/result/uploads/0e643b6867ae79dc87843f3a598df016f363f1e3.pdf",
+   "ippan": null,
+   "fukushi": null,
+   "totalsOnly": true,
+   "split": "unread",
+   "how": "画像だけのPDF（36ページ）。管理事務所・支所ごとの「合計」の行（募集戸数・応募者数・倍率）だけを目で読み、9か所とも応募者数÷募集戸数が表に印刷された倍率と一致することを確かめた（2026-12-15）。行ごとの（福祉）の印は読んでいない。",
+   "sections": [
+    {
+     "sec": "名古屋尾張住宅管理事務所（名古屋地区）",
+     "koho": 222,
+     "oubo": 697,
+     "printedBairitsu": "3.1"
+    },
+    {
+     "sec": "名古屋尾張住宅管理事務所（尾張地区）",
+     "koho": 102,
+     "oubo": 237,
+     "printedBairitsu": "2.3"
+    },
+    {
+     "sec": "一宮支所",
+     "koho": 45,
+     "oubo": 134,
+     "printedBairitsu": "3"
+    },
+    {
+     "sec": "海部駐在",
+     "koho": 4,
+     "oubo": 8,
+     "printedBairitsu": "2"
+    },
+    {
+     "sec": "知多支所",
+     "koho": 30,
+     "oubo": 123,
+     "printedBairitsu": "4.1"
+    },
+    {
+     "sec": "三河住宅管理事務所",
+     "koho": 26,
+     "oubo": 104,
+     "printedBairitsu": "4"
+    },
+    {
+     "sec": "知立支所",
+     "koho": 38,
+     "oubo": 243,
+     "printedBairitsu": "6.4"
+    },
+    {
+     "sec": "豊田加茂支所",
+     "koho": 56,
+     "oubo": 266,
+     "printedBairitsu": "4.8"
+    },
+    {
+     "sec": "東三河支所",
+     "koho": 48,
+     "oubo": 78,
+     "printedBairitsu": "1.6"
+    }
+   ]
+  },
+  {
+   "round": "2026-2",
+   "file": "https://www.aichi-kousha.or.jp/prefectural/additional/result/uploads/2622c11560647d3e9bcb826ff1d72db7ace05991.pdf",
+   "ippan": null,
+   "fukushi": null,
+   "totalsOnly": true,
+   "split": "none",
+   "unit": "部屋",
+   "how": "画像だけのPDF（33ページ・部屋ごとの募集）。管理事務所・支所ごとの「合計」の行（応募者数・部屋数・倍率）だけを目で読み、9か所とも応募者数÷部屋数が表に印刷された倍率と一致することを確かめた（2026-12-15）。部屋ごとの行の「倍率」は福祉枠の申込みを抽選番号2つで数えるので使わない。",
+   "note": "合計の行の下に公社の注記「（単身者含むため）」がある。",
+   "sections": [
+    {
+     "sec": "名古屋尾張住宅管理事務所（名古屋地区）",
+     "koho": 153,
+     "oubo": 676,
+     "printedBairitsu": "4.4"
+    },
+    {
+     "sec": "名古屋尾張住宅管理事務所（尾張地区）",
+     "koho": 119,
+     "oubo": 242,
+     "printedBairitsu": "2"
+    },
+    {
+     "sec": "一宮支所",
+     "koho": 35,
+     "oubo": 95,
+     "printedBairitsu": "2.7"
+    },
+    {
+     "sec": "海部駐在",
+     "koho": 6,
+     "oubo": 9,
+     "printedBairitsu": "1.5"
+    },
+    {
+     "sec": "知多支所",
+     "koho": 30,
+     "oubo": 107,
+     "printedBairitsu": "3.6"
+    },
+    {
+     "sec": "三河住宅管理事務所",
+     "koho": 30,
+     "oubo": 76,
+     "printedBairitsu": "2.5"
+    },
+    {
+     "sec": "知立支所",
+     "koho": 40,
+     "oubo": 213,
+     "printedBairitsu": "5.3"
+    },
+    {
+     "sec": "豊田加茂支所",
+     "koho": 46,
+     "oubo": 171,
+     "printedBairitsu": "3.7"
+    },
+    {
+     "sec": "東三河支所",
+     "koho": 42,
+     "oubo": 79,
+     "printedBairitsu": "1.9"
     }
    ]
   }

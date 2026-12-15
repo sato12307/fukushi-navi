@@ -43,7 +43,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 //   買う導線そのものが切れていたので、呼ぶ側は必ず up を渡すこと。
 export function jumpKoei(f) {
   return `  <div class="callout note">
-    <p><span class="tag">有料の一覧</span>このページの相場は全部無料です。そのうえで<strong>申込先を1つに決める</strong>ところまで要るなら、${f.boshu || '定期募集'}${f.rounds}回を名寄せして「毎回すいている申込先」を並べた一覧（<strong>${f.price}円</strong>・買い切り）があります。<a href="${f.up || ''}${f.key}/moushikomisaki/">中身と値段を見る →</a></p>
+    <p><span class="tag">有料の一覧</span>このページの相場は全部無料です。そのうえで<strong>申込先を1つに決める</strong>ところまで要るなら、${f.boshu || '定期募集'}${f.rounds}回${f.range ? `（${f.range}）` : ''}を名寄せして「毎回すいている申込先」を並べた一覧（<strong>${f.price}円</strong>・買い切り）があります。<a href="${f.up || ''}${f.key}/moushikomisaki/">中身と値段を見る →</a></p>
   </div>`
 }
 
@@ -54,7 +54,7 @@ export function offerKoeiSell({ facts: f, peek, up = '../../' } = {}) {
   <span class="kicker">申込先を1つに決めるなら</span>
   <h3>${f.city}営住宅で「毎回すいている申込先」の一覧</h3>
   <p class="price"><b>${f.price}円</b><span>買い切り・税込。買った直後にそのまま画面で読めます（保存・印刷も可）</span></p>
-  <p>ここまでが無料で読めるところです。このページで分かるのは「どの${f.axis}が空きやすいか」まで。<strong>1回だけ空いた住宅と、いつ見ても空いている住宅は区別できません</strong>。${f.boshu || '定期募集'}${f.rounds}回を申込先ごとに名寄せして、中央値で選り分けた一覧です。</p>
+  <p>ここまでが無料で読めるところです。このページで分かるのは「どの${f.axis}が空きやすいか」まで。<strong>1回だけ空いた住宅と、いつ見ても空いている住宅は区別できません</strong>。${f.boshu || '定期募集'}${f.rounds}回${f.range ? `（${f.range}）` : ''}を申込先ごとに名寄せして、中央値で選り分けた一覧です。</p>
   <ul>
   <li><strong>毎回すいている申込先</strong>（${f.minN}${f.minU || '件'}以上の募集${f.minU === '回' ? 'で' : 'を'}観測できて、倍率の中央値が${f.suki}倍未満のものだけ<strong>${f.sukiN}件</strong>。1回だけ空いた住宅は入れていません）</li>
   <li>回によって当たりやすさが<strong>大きく動く申込先</strong>（${f.bureN}件。住宅を変えるより、出す回を変えるほうが効く相手）</li>
@@ -64,7 +64,8 @@ ${f.extraLi ? `  ${f.extraLi}\n` : ''}  </ul>
   <p class="fine">先に確認してください：これは<strong>過去の実測から作った目安</strong>で、次の募集の倍率を約束するものではありません。募集される住宅は回ごとに変わります。申込資格（${f.shikaku || '市内在住・収入基準など'}）は${f.guideOrg || f.city}の募集案内でご確認ください。<strong>対象は${f.only}</strong>で、${f.notIn || '都道府県営住宅や他市の市営住宅'}は入っていません。</p>
   <p class="buyrow"><button type="button" class="btn-primary" data-buy>${f.price}円で一覧を受け取る</button> <span class="buymsg" role="status"></span></p>
   <p class="fine"><strong>買わなくても申し込みはできます。</strong>${f.axis}ごとの相場と混んでいる申込先の実名は、上に全部出しています。</p>
-${peek ? peekBox('一覧の冒頭（抜粋）', peek) : ''}
+${f.dataNote ? `  <p class="fine"><strong>データの時点：</strong>${f.dataNote}</p>
+` : ''}${peek ? peekBox('一覧の冒頭（抜粋）', peek) : ''}
   <p class="fine">クレジットカード・PayPay（決済は Stripe）。カード情報は当方を経由しません。Apple Pay・Google Pay にも対応しています（お使いの端末が対応している場合）。お支払いが済むと、<strong>資料はそのまま画面に開きます</strong>（ダウンロードしてファイルを開き直す必要はありません。ファイルとして保存もできます）。<a href="${up}tokushoho/">特定商取引法に基づく表記</a>／<a href="${up}kiyaku/">利用規約</a></p>
   </div>`
 }
@@ -72,7 +73,7 @@ ${peek ? peekBox('一覧の冒頭（抜粋）', peek) : ''}
 /** 市の無料ページに置く案内。★2026-09-19 からリンクだけ（購入ボタンは売り場にしかない）。 */
 export function offerKoeiLeaf({ facts: f, up = '../' } = {}) {
   return `  <div class="offer-link" id="offer-${f.key}">
-  <p>ここまでが無料で読めるところです。このページで分かるのは「どの${f.axis}が空きやすいか」まで。<strong>1回だけ空いた住宅と、いつ見ても空いている住宅は区別できません</strong>。${f.boshu || '定期募集'}${f.rounds}回を申込先ごとに名寄せして中央値で選り分けた<a href="${up}${f.key}/moushikomisaki/"><strong>申込先ごとの一覧（${f.price}円・買い切り）</strong>があります</a>。</p>
+  <p>ここまでが無料で読めるところです。このページで分かるのは「どの${f.axis}が空きやすいか」まで。<strong>1回だけ空いた住宅と、いつ見ても空いている住宅は区別できません</strong>。${f.boshu || '定期募集'}${f.rounds}回${f.range ? `（${f.range}）` : ''}を申込先ごとに名寄せして中央値で選り分けた<a href="${up}${f.key}/moushikomisaki/"><strong>申込先ごとの一覧（${f.price}円・買い切り）</strong>があります</a>。</p>
   <p class="fine"><strong>買わなくても申し込みはできます。</strong>${f.axis}ごとの相場と混んでいる申込先の実名は、上に全部出しています。</p>
   </div>`
 }
