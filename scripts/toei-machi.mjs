@@ -36,7 +36,7 @@ import { page, esc, SITE, readPrev, pageDiff, readSitemap, writeSitemap } from '
 import { offerToeiLeaf, jumpToei } from './offer-block.mjs'
 import {
   ROOT, MIN_N, SUKI, MIN_CITY, JIKO, READ_AT, SRC, ROUNDS, rows, houses, enough,
-  med, r1, mode, CITIES, F, RANGE, READ, era, hasNum, sizeCell,
+  med, r1, mode, CITIES, F, RANGE, READ, era, hasNum, sizeCell, raw as TOEI_RAW,
 } from './toei-lib.mjs'
 
 const num = (x) => Number(x).toLocaleString('ja-JP')
@@ -575,6 +575,12 @@ for (const w of WAKUS) write(`articles/toei-waku-${w.slug}.html`, wakuPage(w))
   const tokyo = list.find((c) => c.slug === 'tokyo')
   if (!tokyo || !Array.isArray(tokyo.extra_html)) die('data/koei-cities.json に tokyo.extra_html（行の配列）がありません。')
   const H = tokyo.extra_html
+  const BW_S = '  <!-- toei-boshuware:start -->', BW_E = '  <!-- toei-boshuware:end -->'
+  // 募集割れの節の数え方（build_toei.py と同じ。区市町別の表は下の zeroOf の広い数え方のまま）
+  const Z = TOEI_RAW.rows.filter((r) => r.moushikomi === 0 && r.bairitsu === 0 && r.city_trusted)
+  if (Z.length < 200) die(`募集割れの採用行が ${Z.length} 件しかありません（ゲートを通る行が少なすぎる）。`)
+  const wareki = (k) => { const [y, m] = k.split('-').map(Number); return y >= 2019 ? `令和${y - 2018}年${m}月` : `平成${y - 1988}年${m}月` }
+  const eraYear = (e) => { const m = /^(昭和|平成|令和)([0-9]+)/.exec(e || ''); return m ? { 昭和: 1925, 平成: 1988, 令和: 2018 }[m[1]] + Number(m[2]) : null }
   // 置き換える範囲＝「区市町別 募集割れ」の表。見出しの行から、その次に来る </table> まで。
   const cap = H.findIndex((l) => l.includes('<caption>区市町別 募集割れ'))
   if (cap < 0) die('tokyo.extra_html に「区市町別 募集割れ」の表が見つかりません。')
@@ -593,10 +599,76 @@ for (const w of WAKUS) write(`articles/toei-waku-${w.slug}.html`, wakuPage(w))
     ...withZero.map((s) => rowOf(s, true)),
     ...rest.map((s) => rowOf(s, false)),
     '    </tbody>',
-    `    <tfoot><tr><td colspan="4">「—」は、この読み取りでは申込者ゼロの募集を確認できなかった区市町です（無かったと確定させるものではありません）。<strong>この表の件数は、上の1,360件より広い読み取り（行頭に区市町が無くても住宅名から区を確定できた行を含む${num(zeroOf(rows).length)}件）で数えています。</strong>倍率の中央値は${MIN_N}件以上観測できた申込先のうち${JIKO}を除いたものです。区分によって倍率は${WAKU_LEAD.ratio}倍変わります（<a href="toei-waku.html">募集区分ごとの倍率</a>）。読み取り日 ${READ_AT}。</td></tr></tfoot>`,
+    `    <tfoot><tr><td colspan="4">「—」は、この読み取りでは申込者ゼロの募集を確認できなかった区市町です（無かったと確定させるものではありません）。<strong>この表の件数は、上の${num(Z.length)}件より広い読み取り（行頭に区市町が無くても住宅名から区を確定できた行を含む${num(zeroOf(rows).length)}件）で数えています。</strong>倍率の中央値は${MIN_N}件以上観測できた申込先のうち${JIKO}を除いたものです。区分によって倍率は${WAKU_LEAD.ratio}倍変わります（<a href="toei-waku.html">募集区分ごとの倍率</a>）。読み取り日 ${READ_AT}。</td></tr></tfoot>`,
     '    </table>',
   ]
-  H.splice(open[1], end - open[1] + 1, ...block)
+  // ★2026-12-16 募集割れの節（⑦）は、区市町別の表だけでなく節ぜんぶをここで今の data/toei-bairitsu.json から作る。
+  //   それまでは退役した tools/build_toei.py が 2026-08 に固めたまま（16回・全15,426行・1,360件）で、数が古かった。
+  //   数え方は build_toei.py と同じ：申込者数と倍率がともに0、かつ行頭に区市町が明記されていた行（city_trusted）だけ（Z）。
+  //   区市町別の表（48本の入口）は上の block のまま。書き換えるのは目印（toei-boshuware:start／end）の間だけ。
+  //   data/toei-boshuware.csv（公開配布）もここで書く。列・並び・BOM・CRLF は build_toei.py と同じ。
+  const s0 = H.indexOf(BW_S), e0 = H.indexOf(BW_E)
+  if (s0 < 0 || e0 < s0 || open[1] < s0 || end > e0) die('tokyo.extra_html の募集割れの節（toei-boshuware の目印）が見つかりません。')
+  const R = [...new Set(TOEI_RAW.rows.map((r) => r.round))].sort()
+  const nKoho = Z.reduce((a, r) => a + r.koho, 0)
+  const cnt = (keyOf) => { const m = new Map(); for (const r of Z) { const k = keyOf(r); m.set(k, (m.get(k) || 0) + 1) } return m }
+  const most = (m) => [...m].sort((a, b) => b[1] - a[1])   // 同数は出てきた順（Python の Counter.most_common と同じ）
+  const byCity = cnt((r) => r.city), byCat = cnt((r) => r.cat), rep = cnt((r) => `${r.city}\t${r.name}`)
+  const evN = Z.filter((r) => r.ev === '有').length
+  const dec = new Map()
+  for (const r of Z) { const y = eraYear(r.era); if (y) { const k = Math.floor(y / 10) * 10; dec.set(k, (dec.get(k) || 0) + 1) } }
+  const decAfter2000 = [...dec].filter(([k]) => k >= 2000).reduce((a, [, v]) => a + v, 0)
+  const pc = (v) => (100 * v / Z.length).toFixed(0)
+  const restMed = rest.map((s) => s.med).filter((x) => x != null)
+  const section = [
+    BW_S,
+    `  <h2 id="boshuware">⑦ 申込者ゼロで募集割れした都営住宅【${R[0].slice(0, 4)}〜${R.at(-1).slice(0, 4)}年・${R.length}回の実測】</h2>`,
+    `  <p>都営住宅は「倍率が高い」と語られますが、<strong>誰も申し込まなかった住戸募集</strong>も毎回発生しています。JKK東京は募集回ごとに倍率表PDFを出すだけで、回をまたいで「どの住宅が何回あまったか」を集計した資料は公表していません。そこで${wareki(R[0])}〜${wareki(R.at(-1))}の定期募集${R.length}回分の倍率表を読み取り、<strong>申込者数と倍率がともに0</strong>と読めた行だけを数えました。</p>`,
+    '  <div class="callout point">',
+    `    <p><span class="tag">数字だけ</span>申込者ゼロ（募集割れ）と確認できた住戸募集は<strong>${num(Z.length)}件</strong>（のべ<strong>${num(nKoho)}戸</strong>）。<strong>${num(rep.size)}住宅・${byCity.size}区市町</strong>にまたがります。このうち<strong>${num(evN)}件（${pc(evN)}%）はエレベーター付き</strong>、<strong>${num(decAfter2000)}件</strong>は2000年代以降に建てられた住宅でした。</p>`,
+    '  </div>',
+    '  <div class="table-wrap">',
+    ...block,
+    '  </div>',
+    '  <p style="font-size:.88rem;color:var(--sub)">件数の多い区市町は、<strong>どの住宅が何回あまったか（住宅名・建築年度・エレベーター・募集回）</strong>まで一覧にしたページを分けています。表の区市町名のリンクからどうぞ。</p>',
+    ...(rest.length ? [`  <p style="font-size:.88rem;color:var(--sub)">表で「—」の区市町（${rest.slice(0, 5).map((s) => esc(s.city)).join('・')}${rest.length > 5 ? 'など' : ''}）は、この読み取りの範囲では募集割れが<strong>1件も確認できなかった</strong>区市町です。${restMed.length ? `同じ期間、これらの区市町の倍率の中央値は${Math.min(...restMed)}〜${Math.max(...restMed)}倍です。` : ''}</p>`] : []),
+    '  <div class="table-wrap">',
+    '  <table class="ratio-table">',
+    `    <caption>同じ住宅で募集割れが何度も確認できた住宅（上位30・${R.length}回の合計）</caption>`,
+    '    <thead><tr><th scope="col">住宅名</th><th scope="col">区市町</th><th scope="col">募集割れ確認回数</th></tr></thead>',
+    '    <tbody>',
+    ...most(rep).slice(0, 30).map(([k, v]) => { const [city, name] = k.split('\t'); return `      <tr><th scope="row">${esc(name)}</th><td>${esc(city)}</td><td class="lo">${v}回</td></tr>` }),
+    '    </tbody>',
+    '  </table>',
+    '  </div>',
+    '  <div class="table-wrap">',
+    '  <table class="ratio-table">',
+    `    <caption>募集区分別・建築年代別の内訳（募集割れ確認${num(Z.length)}件）</caption>`,
+    '    <thead><tr><th scope="col">区分</th><th scope="col">件数</th><th scope="col">全体に占める割合</th></tr></thead>',
+    '    <tbody>',
+    ...most(byCat).map(([k, v]) => `      <tr><th scope="row">${esc(k)}</th><td>${v}件</td><td>${pc(v)}%</td></tr>`),
+    ...[...dec].sort((a, b) => a[0] - b[0]).map(([k, v]) => `      <tr><th scope="row">${k}年代に建てられた住宅</th><td>${v}件</td><td>${pc(v)}%</td></tr>`),
+    '    </tbody>',
+    '  </table>',
+    '  </div>',
+    '  <div class="callout note">',
+    `    <p><span class="tag">この数字の限界</span>ここに出したのは<strong>下限</strong>です。${READ.long}そこで<strong>同じ行の申込者数欄と倍率欄がともに0と読めた行だけ</strong>を採用し、区市町も行頭に明記されていた行に限りました（ページをまたいで引き継いだ行は数えていません）。したがって実際の募集割れは、ここに出した${num(Z.length)}件より<strong>多い</strong>はずです。少なくはなりません。</p>`,
+    '    <p><strong>「募集割れ＝誰でも入れる」ではありません。</strong>申込資格（収入基準・住宅困窮要件・単身可否など）を満たすことが前提で、また同じ住宅でも回によって募集の有無・戸数・間取り・入居人数の条件が変わります。申し込む前に、その回の募集案内で必ず条件を確認してください。</p>',
+    '  </div>',
+    `  <p class="mini-note">出典＝JKK東京（東京都住宅供給公社）が募集回ごとに公表する「申込地区別倍率表」PDF（${wareki(R[0])}〜${wareki(R.at(-1))}・${R.length}回）。読み取り日 ${READ_AT}。全${num(Z.length)}件の明細は<a href="../data/toei-boshuware.csv" download>募集割れ一覧（${num(Z.length)}件・CSV）</a>で配布しています。出典（フクシル https://fukushiru.com/articles/koei-tokyo.html ）を明記していただければ、表・数値の転載は自由です。</p>`,
+    '  <p class="mini-note"><a href="koei-danchi-ranking.html">→ 全国12市の団地別 応募倍率ランキング</a>／<a href="koei-hairiyasui.html">→ 公営住宅に入りやすい人の条件</a></p>',
+    BW_E,
+  ]
+  H.splice(s0, e0 - s0 + 1, ...section)
+  // 公開配布の CSV（build_toei.py と同じ列・並び＝募集回・区市町・住宅名の順、同じ並びは読んだ順）
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
+  const csvRows = Z.slice().sort((a, b) => cmp(a.round, b.round) || cmp(a.city, b.city) || cmp(a.name, b.name))
+  const csvCell = (v) => { const t = String(v ?? ''); return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t }
+  const csv = '\ufeff' + [['募集回', '募集区分', '区市町', '住宅名', '募集戸数', '建築年度', 'エレベーター', '入居人数'],
+    ...csvRows.map((r) => [wareki(r.round), r.cat, r.city, r.name, r.koho, r.era, r.ev, r.ninzu])].map((l) => l.map(csvCell).join(',')).join('\r\n') + '\r\n'
+  const csvPath = path.join(ROOT, 'data', 'toei-boshuware.csv')
+  if (!fs.existsSync(csvPath) || fs.readFileSync(csvPath, 'utf8') !== csv) write('data/toei-boshuware.csv', csv)
+  console.log(`募集割れの節: ${num(Z.length)}件（のべ${num(nKoho)}戸・${num(rep.size)}住宅・${byCity.size}区市町）・${R.length}回・CSV ${num(csvRows.length)}行`)
   const next = JSON.stringify(data, null, 2) + '\n'
   if (pageDiff(raw, next) !== 'same') write('data/koei-cities.json', next)   // 改行だけの違いでは書き直さない
 }
