@@ -449,6 +449,38 @@ const sqmTxt = (a, b) => (a == null ? '' : a === b ? `${a}㎡` : `${a}〜${b}㎡
 const sizeCell = (h) => (h.madori || h.sqmMin != null ? [h.madori, sqmTxt(h.sqmMin, h.sqmMax)].filter(Boolean).join('・') : '—')
 const era = (r) => `${r.slice(0, 4)}年${Number(r.slice(5))}月`
 const RANGE = `${era(F.from)}〜${era(F.to)}`
+// ★2026-12-15 どの回を厳密に読み直したか。data/toei-bairitsu.json の added に載った回は scripts/toei-parse-strict.py で
+//   1行ずつ読み直し、PDFの合計の行と公社の発表（応募状況）に区分ごとの戸数・申込者数まで一致した回（一致しない回は載せない）。
+//   載っていない回は scripts/toei-parse.py の読み取りのまま（年度の範囲・元年・区市町名の折り返しで行が落ちている）。
+//   「この数字の限界」の言い方はここ1か所で作る（無料ページと有料資料でずれないように）。
+const READ = (() => {
+  const all = [...new Set(raw.rows.map((r) => r.round))].sort()
+  const strict = new Set((raw.added || []).map((a) => a.round).filter((r) => all.includes(r)))
+  const spans = (list) => {
+    const out = []
+    for (const r of list) {
+      const last = out[out.length - 1]
+      if (last && all.indexOf(last[1]) === all.indexOf(r) - 1) last[1] = r
+      else out.push([r, r])
+    }
+    return out.map(([a, b]) => (a === b ? era(a) : `${era(a)}〜${era(b)}`)).join('・')
+  }
+  const n = (x) => x.toLocaleString('ja-JP')
+  const sR = all.filter((r) => strict.has(r)), oR = all.filter((r) => !strict.has(r))
+  const sRows = raw.rows.filter((r) => strict.has(r.round)).length, oRows = raw.rows.length - sRows
+  const match = 'PDFの合計の行と公社の発表（応募状況）に、区分ごとの戸数・申込者数まで一致しています'
+  const long = !oR.length
+    ? `倍率表PDFの全${n(raw.rows.length)}行（${all.length}回）は1行ずつ読み直したもので、${match}。`
+    : !sR.length
+      ? `PDFは回ごとに列の作りが違い、機械での読み取りは全${n(raw.rows.length)}行すべてを正しく復元できません。`
+      : `倍率表PDFの全${n(raw.rows.length)}行のうち、${spans(sR)}の${sR.length}回（${n(sRows)}行）は1行ずつ読み直したもので、${match}。${spans(oR)}の${oR.length}回（${n(oRows)}行）は、照合できる公社の発表が見つからないため以前の機械読み取りのままで、年度の範囲や区市町名の折り返しなどで読み落とした行があります。`
+  const short = !oR.length
+    ? `JKK東京の倍率表PDFは、${all.length}回とも1行ずつ読み直し、公社の発表と戸数・申込者数まで一致させています。`
+    : !sR.length
+      ? 'JKK東京の倍率表PDFは回ごとに列の作りが違い、機械での読み取りは全行を正しく復元できません。'
+      : `JKK東京の倍率表PDFのうち、${spans(sR)}の${sR.length}回は1行ずつ読み直して公社の発表と戸数・申込者数まで一致させましたが、${spans(oR)}の${oR.length}回は照合できる発表が見つからず、読み落とした行があります。`
+  return { strictRounds: sR.length, oldRounds: oR.length, strictRows: sRows, oldRows: oRows, long, short }
+})()
 
 export {
   ROOT,
@@ -515,4 +547,5 @@ export {
   F,
   era,
   RANGE,
+  READ,
 }

@@ -53,6 +53,7 @@ import {
   SPILL,
   fixSpill,
   LEDGER,
+  READ,
   rows,
   ROUNDS,
   med,
@@ -244,7 +245,7 @@ ${cutBlocks}
   <h2>出典と、この数字の限界</h2>
   <ul>
   <li>出典＝${SRC}（${RANGE}の定期募集${F.rounds}回）。読み取り日 ${READ_AT}。</li>
-  <li>PDFは回ごとに列の作りが違い、機械での読み取りは全${num(raw.rows.length)}行すべてを正しく復元できません。<strong>行頭に区市町が明記されていた${num(F.rowsHead)}行</strong>と、下に書いた方法で<strong>住宅名から区を確定できた${num(F.rowsLedger)}行</strong>の、合わせて${num(F.rows)}行を使っています。したがってここに出ていない住宅も多くあります。</li>
+  <li>${READ.long}<strong>行頭に区市町が明記されていた${num(F.rowsHead)}行</strong>と、下に書いた方法で<strong>住宅名から区を確定できた${num(F.rowsLedger)}行</strong>の、合わせて${num(F.rows)}行を使っています。したがってここに出ていない住宅も多くあります。</li>
 ${envNote('free')}
   <li>「観測した募集件数」は募集回の数ではありません。同じ回に同じ住宅で複数の住戸が募集されることがあり、その1件ずつを数えています。</li>
   <li>当方が公表表を転載・改変したものではなく、<strong>公表された数値から当方が計算した指標</strong>（中央値・最低・最高・件数）を掲載しています。</li>
@@ -456,7 +457,7 @@ ${table(enough)}
 <h2>9. 出典と限界</h2>
 <ul>
 <li>出典＝${SRC}（${RANGE}の定期募集${F.rounds}回）。読み取り日 ${READ_AT}。</li>
-<li>PDFは回ごとに列の作りが違い、機械での読み取りは全${num(raw.rows.length)}行すべてを正しく復元できません。<strong>行頭に区市町が明記されていた${num(F.rowsHead)}行</strong>と、下に書いた方法で<strong>住宅名から区を確定できた${num(F.rowsLedger)}行</strong>の、合わせて${num(F.rows)}行を使っています。ここに出ていない住宅も多くあります。<strong>「載っていない＝空いていない」ではありません。</strong></li>
+<li>${READ.long}<strong>行頭に区市町が明記されていた${num(F.rowsHead)}行</strong>と、下に書いた方法で<strong>住宅名から区を確定できた${num(F.rowsLedger)}行</strong>の、合わせて${num(F.rows)}行を使っています。ここに出ていない住宅も多くあります。<strong>「載っていない＝空いていない」ではありません。</strong></li>
 ${envNote('pack')}
 <li>「建築」の欄は、その申込先で観測した募集のうち、いちばん多く書かれていた建てられた年です。同じ住宅名でも号棟によって建てられた年が違うことがあり、索引${num(F.enough)}件のうち${num(F.eraMixed)}件は、観測した募集の中に違う年が混ざっていました。</li>
 <li>本資料は公表表の転載・改変ではなく、公表された数値から当方が計算した指標（中央値・最低・最高・件数）を、当方の区分で並べたものです。</li>

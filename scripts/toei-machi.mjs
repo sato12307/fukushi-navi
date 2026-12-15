@@ -36,7 +36,7 @@ import { page, esc, SITE, readPrev, pageDiff, readSitemap, writeSitemap } from '
 import { offerToeiLeaf, jumpToei } from './offer-block.mjs'
 import {
   ROOT, MIN_N, SUKI, MIN_CITY, JIKO, READ_AT, SRC, ROUNDS, rows, houses, enough,
-  med, r1, mode, CITIES, F, RANGE, era, hasNum, sizeCell,
+  med, r1, mode, CITIES, F, RANGE, READ, era, hasNum, sizeCell,
 } from './toei-lib.mjs'
 
 const num = (x) => Number(x).toLocaleString('ja-JP')
@@ -301,7 +301,7 @@ ${secZero}
   <p>${esc(s.city)}で観測できた${num(s.rows.length)}件のうち、エレベーター有が<strong>${num(s.ev.yes)}件</strong>、無が<strong>${num(s.ev.no)}件</strong>でした（欄が読み取れなかった行は除いています）。エレベーターの有無が都全体でどれだけ倍率に効くかは<a href="../toei/">都内の相場一覧</a>に出しています。</p>
 
   <div class="callout warn">
-    <p><span class="tag">この数字の限界</span>ここに出したのは<strong>下限</strong>です。JKK東京の倍率表PDFは回ごとに列の作りが違い、機械での読み取りは全行を正しく復元できません。行頭に区市町が明記されていた行と、住宅名から区を確定できた行だけを使っています。<strong>ここに出ていない住宅も多くあります。「載っていない＝空いていない」ではありません。</strong></p>
+    <p><span class="tag">この数字の限界</span>ここに出したのは<strong>下限</strong>です。${READ.short}行頭に区市町が明記されていた行と、住宅名から区を確定できた行だけを使っています。<strong>ここに出ていない住宅も多くあります。「載っていない＝空いていない」ではありません。</strong></p>
     <p><strong>「倍率が低い＝誰でも入れる」ではありません。</strong>申込資格（収入基準・住宅困窮要件・単身可否など）を満たすことが前提で、同じ住宅でも回によって募集の有無・戸数・間取り・入居人数の条件が変わります。<strong>過去にあまった住宅が次回も募集に出るとはかぎりません。</strong>申し込む前に、その回の募集案内で必ず条件を確認してください。</p>
   </div>
 
@@ -439,7 +439,7 @@ ${WAKUS.map((w) => `  <h3><a href="toei-waku-${w.slug}.html">${esc(w.short)}</a>
 
   <div class="callout warn">
     <p><span class="tag">この数字の限界</span>区分は<strong>自分で選べるものではありません</strong>。世帯構成・年齢・障害の有無などの資格で決まります。2つ以上の資格に当てはまる場合だけ、どちらで出すかを選べます。また倍率が低い区分でも、<strong>申込資格（都内在住・収入基準・住宅困窮要件）を満たさなければ申し込めません</strong>。</p>
-    <p>JKK東京の倍率表PDFは回ごとに列の作りが違い、機械での読み取りは全行を正しく復元できません。ここに出したのは読み取れた${num(F.rows)}件ぶんで、実際の募集はこれより多くあります。</p>
+    <p>${READ.short}ここに出したのは読み取れた${num(F.rows)}件ぶんで、実際の募集はこれより多くあります。</p>
   </div>
 
   <h2>よくある質問</h2>
@@ -520,7 +520,7 @@ ${tbl('<th>住宅</th><th class="num">中央値</th><th class="num">最低</th><
 ${w.suki.length > 30 ? `  <p class="note">上位30件です（残り${w.suki.length - 30}件は有料の一覧に全部入っています）。</p>` : ''}` : ''}
 
   <div class="callout warn">
-    <p><span class="tag">この数字の限界</span>ここに出したのは読み取れたぶんだけの<strong>下限</strong>です。JKK東京の倍率表PDFは回ごとに列の作りが違い、機械での読み取りは全行を正しく復元できません。<strong>「載っていない＝募集が無かった」ではありません。</strong></p>
+    <p><span class="tag">この数字の限界</span>ここに出したのは読み取れたぶんだけの<strong>下限</strong>です。${READ.short}<strong>「載っていない＝募集が無かった」ではありません。</strong></p>
     <p><strong>過去の倍率は次回を約束しません。</strong>募集される住宅は回ごとに変わり、同じ住宅でも戸数・間取り・入居人数の条件が変わります。申込資格（都内在住・収入基準・住宅困窮要件）を満たすことが前提です。</p>
   </div>
 
