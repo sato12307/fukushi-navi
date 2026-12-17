@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // seiho-ranking-page.mjs — 「生活保護費の実質はどこが厚いか」の面を作る。
 //   node scripts/seiho-ranking-page.mjs        → articles/seikatsuhogo-jisshitsu.html

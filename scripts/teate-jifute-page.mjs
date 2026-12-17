@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // teate-jifute-page.mjs — 児童扶養手当の計算機（所得制限・一部支給の月額・年金との差額・扶養義務者）の面 /teate/jido-fuyo/ を作る。
 //   node scripts/teate-jifute-page.mjs        → teate/jido-fuyo/index.html と sitemap.xml の1行

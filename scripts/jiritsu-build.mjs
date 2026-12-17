@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // jiritsu-build.mjs — 自立支援医療（精神通院医療）の面 /jiritsu/ を作る（2026-09-26 ユーザー裁定「療養はフクシル増床として実装」）。
 //   node scripts/jiritsu-build.mjs        → jiritsu/index.html・jiritsu/ken/<コード>/index.html と sitemap.xml の行

@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // tool-page.mjs — 計算機つきの1枚の面（手当・保険料・差し押さえなど）の共通の枠と書き出し。
 //   使う所：teate-shogai-page.mjs・teate-jifute-page.mjs・kouki-page.mjs・judo-iryo-page.mjs・sashiosae-page.mjs（2026-10-20〜）

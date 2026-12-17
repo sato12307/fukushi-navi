@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // shien-kyufukin-page.mjs — 年金生活者支援給付金の計算機（令和8年度・老齢／補足的老齢／障害／遺族）の面 /shien-kyufukin/ を作る。
 //   node scripts/shien-kyufukin-page.mjs              → shien-kyufukin/index.html と sitemap.xml の1行

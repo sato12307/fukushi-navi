@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // kyufukin-page.mjs — 「高校生等奨学給付金（奨学のための給付金）」の面を作る（令和8年度の拡充＝所得割額で判定）。
 //   node scripts/kyufukin-page.mjs        → gakko/kyufukin/index.html と sitemap.xml の1行

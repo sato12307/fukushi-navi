@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // teate-shogai-page.mjs — 特別児童扶養手当・障害児福祉手当・特別障害者手当（3手当）の月額と所得制限の看板と判定の欄 /teate/shogai/ を作る。
 //   node scripts/teate-shogai-page.mjs        → teate/shogai/index.html と sitemap.xml の1行

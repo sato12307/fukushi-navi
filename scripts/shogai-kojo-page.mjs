@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // shogai-kojo-page.mjs — フクシルの追加ページ共通の枠。
 // 生成側が2つ（自治体ページと販売ページ）あるので、枠は1か所に置く。
 // ヘッダ・フッタ・nav を2回書くと必ずずれる。[[same-question-two-implementations]]

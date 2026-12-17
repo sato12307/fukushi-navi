@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // kouki-page.mjs — 後期高齢者医療保険料の計算機（令和8年度・47都道府県）の面 /kouki/ を作る。
 //   node scripts/kouki-page.mjs        → kouki/index.html と sitemap.xml の1行

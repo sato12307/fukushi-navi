@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // kaigo-kogaku-page.mjs — 高額介護サービス費と介護保険の負担割合（1〜3割）の計算機の面 /kaigo/kogaku/ を作る。
 //   node scripts/kaigo-kogaku-page.mjs              → kaigo/kogaku/index.html と sitemap.xml の1行
