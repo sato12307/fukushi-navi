@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // sashiosae-page.mjs — 差し押さえで手元に残る額の計算機（給料・借金の強制執行と税金・保険料の滞納処分）の面 /sashiosae/ を作る。
 //   node scripts/sashiosae-page.mjs        → sashiosae/index.html と sitemap.xml の1行

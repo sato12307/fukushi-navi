@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // 「型の面」（市区町村ごと・都道府県ごとに同じ型で量産した面）の判定。ここ1か所にだけ書く（2026-10-11）。
 //   使う所：stamp-google-noindex.mjs（Google にだけ noindex）・stamp-adsense.mjs（AdSense のタグを入れない・AdSense のクローラに見せない）
 //   ★判定を2か所に書くと必ずずれる。新しい型の面を作ったら、ここの BULK に1行足すだけで両方に効く。

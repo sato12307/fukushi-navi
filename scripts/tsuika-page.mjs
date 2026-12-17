@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // tsuika-page.mjs — 生活保護の追加給付（平成25年生活扶助基準改定の最高裁判決を踏まえた保護費の追加給付）の面を作る。
 //   node scripts/tsuika-page.mjs        → articles/seikatsuhogo-tsuika-kyufu.html（本文）・tsuika/index.html（申出先の全国一覧）・

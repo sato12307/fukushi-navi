@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // konkyu-build.mjs — 「借金と家計の相談は、どこまで受けてもらえるのか」の面を作る。
 //   node scripts/konkyu-build.mjs        → articles/shakkin-kakei-soudan.html

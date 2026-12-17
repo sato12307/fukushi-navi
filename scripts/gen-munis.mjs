@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // gen-munis.mjs — 記事に埋め込む売り場の「市区町村を選ぶ」中身を作る。
 //   node scripts/gen-munis.mjs   →  assets/munis.js
 //

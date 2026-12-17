@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // hasan-build.mjs — 「自己破産が多い県は、弁護士が多い県ではなかった」の面を作る。
 //   node scripts/hasan-build.mjs        → articles/jiko-hasan-chizu.html

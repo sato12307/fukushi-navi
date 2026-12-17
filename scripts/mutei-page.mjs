@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // mutei-page.mjs — 「無料低額宿泊所とは」の面を作る（救護施設・日常生活支援住居施設との違いと、保護費から手元に残る額）。
 //   node scripts/mutei-page.mjs        → articles/muryou-teigaku-shukuhakusho.html と sitemap.xml の1行

@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // kaigo-hokenryo-page.mjs — 65歳以上の介護保険料（第1号被保険者・令和8年度）の計算機の面 /kaigo/hokenryo/ を作る。
 //   node scripts/kaigo-hokenryo-page.mjs                 → kaigo/hokenryo/index.html と sitemap.xml の1行

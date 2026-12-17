@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // build-calendar.mjs — くらしの福祉の予定表。カレンダー（.ics）と一覧ページを作る。
 //   node scripts/build-calendar.mjs
 //

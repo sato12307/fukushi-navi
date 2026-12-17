@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // judo-iryo-page.mjs — 重度心身障害者医療費助成（マル障・重度医療・福祉医療）の都道府県別の面 /judo-iryo/ を作る。
 //   node scripts/judo-iryo-page.mjs        → judo-iryo/index.html と sitemap.xml の1行

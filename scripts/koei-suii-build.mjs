@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // koei-suii-build.mjs — 市営住宅の倍率の推移の看板（/koei/bairitsu-suii/）と、市別の記事が読む data/koei-suii.json を作る。
 //

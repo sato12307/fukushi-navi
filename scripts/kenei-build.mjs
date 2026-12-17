@@ -1,3 +1,5 @@
+// 2026-12-17 上書きが断られたら一時ファイル→付け替えで書く（ミニPCの Windows だけ。部品が無ければ何もしない）
+await import(new URL('../../tools/safe-write.mjs', import.meta.url)).catch(() => {})
 // ─────────────────────────────────────────────────────────────────────────────
 // kenei-build.mjs — 県営住宅（埼玉・愛知）の倍率の無料ページを作る。
 //   node scripts/kenei-build.mjs      → saitama-ken/index.html ・ aichi-ken/index.html ・ sitemap.xml
