@@ -8,6 +8,8 @@
 //   1か所ずつ足すと、どれかを直し忘れた面や作り直した面だけ黙って抜ける。デプロイは pages.yml の1本しか無いので、ここで入れれば漏れない。
 //   ★リポジトリの HTML には入らない（手元で開いた面にはタグが無い）。本番で確かめること。
 // ★入れない面：購入後の閲覧画面（/<商品>/kanryo/）。買った資料をその場に開く画面で、広告を出す場所ではない。
+// ★2026-12-25 売り場の面（買うボタンのある面）にも入れない（ユーザー指示）。自動広告をオンにすると、買う直前の人がよそへ流れるため。
+//   道の名前ではなく買うボタンの有無で決める（同じ /<市>/moushikomisaki/ でも、無料にした市には広告を出す。無料⇔有料が変わればそのまま付いてくる）。
 // ★同じタグが既にある面には入れない（何度流しても1個）。
 // ★2026-10-11 型の面（bulk-pages.mjs の isBulk・約2,400枚）にも入れない。さらに robots.txt で AdSense のクローラ
 //   （Mediapartners-Google）に型の面を見せない。審査が「有用性の低いコンテンツ」で不合格だったため。理由は bulk-pages.mjs の冒頭。
@@ -26,6 +28,9 @@ const TAG = `<script async src="https://pagead2.googlesyndication.com/pagead/js/
 const SKIP_DIR = new Set(['.git', '.github', '.cache', '.dist', 'node_modules', 'scripts', 'tools', 'data'])
 // 購入後の閲覧画面と、404（エラーの画面に広告を出さない）
 const SKIP_PAGE = /(^|\/)kanryo\/|^404\.html$/
+
+// 売り場の面：買うボタン（offer-block.mjs の data-buy・/pack/ と /toei/ の id="buy"）がある面
+const isSell = (html) => /<button\b[^>]*\s(?:data-buy\b|id="buy")/.test(html)
 
 const files = []
 const walk = (dir) => {
@@ -56,19 +61,24 @@ console.log(`robots.txt：AdSense のクローラに見せない型の面 ${rels
 if (ROBOTS_ONLY) process.exit(0)
 
 let added = 0, already = 0, skipped = 0, bulk = 0
+const sell = []
 const noHead = []
 for (const f of files) {
   const rel = path.relative(ROOT, f).replace(/\\/g, '/')
   if (SKIP_PAGE.test(rel)) { skipped++; continue }
   if (isBulk(relOf(ROOT, f))) { bulk++; continue }
   const html = fs.readFileSync(f, 'utf8')
+  if (isSell(html)) { sell.push(relOf(ROOT, f)); continue }
   if (html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')) { already++; continue }
   const i = html.search(/<\/head>/i)
   if (i < 0) { noHead.push(rel); continue }
   if (!CHECK) fs.writeFileSync(f, html.slice(0, i) + TAG + '\n' + html.slice(i))
   added++
 }
-console.log(`AdSense のタグ：${CHECK ? '入れる予定' : '入れた'} ${added}枚 ／ 既にある ${already}枚 ／ 入れない（購入後の画面）${skipped}枚・（型の面）${bulk}枚 ／ HTML 全${files.length}枚`)
+console.log(`AdSense のタグ：${CHECK ? '入れる予定' : '入れた'} ${added}枚 ／ 既にある ${already}枚 ／ 入れない（購入後の画面）${skipped}枚・（型の面）${bulk}枚・（売り場）${sell.length}枚 ／ HTML 全${files.length}枚`)
+console.log(`タグを入れない売り場：${sell.map((r) => '/' + r).join(' ')}`)
+// 買うボタンの書き方が変わると、売り場に黙って広告が戻る。0枚なら知らせる（公開は止めない）。
+if (!sell.length) console.log('::warning::売り場の面が1枚も見つからない。買うボタンの書き方が変わったなら isSell を直す')
 // </head> の無い HTML は Google の確認用ファイル（google*.html）のような断片だけのはず。それ以外が出たら止める。
 const odd = noHead.filter((r) => !/^google[0-9a-f]+\.html$/.test(r))
 if (noHead.length) console.log(`<head> の無い HTML ${noHead.length}枚：${noHead.slice(0, 5).join(', ')}`)
