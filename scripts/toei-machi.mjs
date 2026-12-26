@@ -20,7 +20,10 @@
 //     単身者向 中央値34倍 ／ 若年夫婦・子育て世帯向 中央値2倍 ＝ 17倍ちがう
 //   「どの住宅を選ぶか」より先に「どの枠で出すか」で決まる。しかも枠は募集回と結びついていて、
 //   5月・11月は世帯向／子育て／病死、2月・8月は単身／シルバーピア／車いす しか出ない。
-//   つまり年4回の募集のうち、自分が出せるのは年2回しかない。これも公表資料には無い。
+//   ★2026-12-26 ここは「抽せんで決まる定期募集の、倍率表の区分名」だけの話。「この月には申し込めない」とは書かない。
+//     それまで「単身者は5月・11月を待っても出ない」「世帯向は2月・8月に出ない」「自分が出せるのは年2回」と書いていたが、誤り。
+//     実際は、5月・11月の世帯向にひとり用の部屋があり、2月・8月には家族向（ポイント方式）があり、
+//     単身者向は毎月募集（4月・7月・10月・1月）と随時募集にもある。倍率表のデータにはどれも別の形でしか出てこない。
 //
 // ★読み取りと名寄せは書かない。scripts/toei-lib.mjs を読む。
 //   区市町の取り戻し・町丁目台帳・住宅×募集区分での名寄せの正典はあちら1つ。
@@ -70,7 +73,7 @@ const WA = (r) => {
 
 // ── 募集区分。名前が長いので短い呼び名を持つ（表の見出しに使う）。
 const CATS = [
-  { cat: '世帯向（一般募集住宅）', short: '世帯向（一般）', who: '2人以上の世帯', when: [5, 11] },
+  { cat: '世帯向（一般募集住宅）', short: '世帯向（一般）', who: '2人以上の世帯（一部の部屋はひとりでも可）', when: [5, 11] },
   { cat: '若年夫婦・子育て世帯向（定期使用住宅）', short: '若年夫婦・子育て', who: '若い夫婦・子育て世帯（期限つき）', when: [5, 11] },
   { cat: JIKO, short: '病死等があった住宅', who: '条件を承知のうえで選ぶ人', when: [2, 5, 8, 11] },
   { cat: '単身者向', short: '単身者向', who: '1人で申し込む人', when: [2, 8] },
@@ -115,6 +118,32 @@ const NEXT = (() => {
 })()
 const NEXT_LABEL = `${NEXT.y}年${NEXT.m}月`
 const NEXT_CATS = CATS.filter((c) => c.when.includes(NEXT.m))
+
+// ── 募集の種類と月（2026-12-26 に JKK東京の公式ページで確認：定期・毎月・随時・単身者向の随時）────────
+//   ★募集の月を書く文は、すべてここの言葉を使う。確かめ直したら KUBUN_SEEN を書き換える。
+const KUBUN_SEEN = '2026年12月26日'
+const POINT = [2, 8]                                     // 家族向（ポイント方式）が出る定期募集の月
+const POINT_NAME = '家族向（ポイント方式）'
+const NEXT_OUT = [...NEXT_CATS.map((c) => c.short), ...(POINT.includes(NEXT.m) ? [POINT_NAME] : [])].join('・')
+// 5月・11月の世帯向のうち、ひとりでも申し込める部屋（入居人数の欄が「単身」「1〜2人」「1人以上」）
+const HITORI = rows.filter((r) => r.cat === '世帯向（一般募集住宅）' && /単身|^１人以上|^１～２人/.test(r.ninzu || ''))
+if (HITORI.length < 1000) { console.error(`ひとり用の部屋が${HITORI.length}件しかありません（入居人数の欄の読み取りを確かめてください）`); process.exit(1) }
+const HITORI_MED = r1(med(HITORI.map((r) => r.bairitsu)))
+const HITORI_SHORT = 'ひとりで申し込める募集は、2月・8月の定期募集（単身者向）、5月・11月の定期募集のひとり用の部屋、4月・7月・10月・1月の毎月募集にあります。'
+const HITORI_TXT = `ひとりで申し込める募集は、2月・8月の定期募集（単身者向）だけではありません。5月・11月の定期募集にも、世帯向の中に入居人数が「単身」「1〜2人」「1人以上」の部屋があり、${RANGE}に${num(HITORI.length)}件を観測できました（倍率の中央値${HITORI_MED}倍）。毎月募集の単身者向は、4月・7月・10月・1月の年4回です。ほかに、申込みのなかった住宅の一部を先着順で受け付ける、単身者向の随時募集が出ることもあります。`
+const HITORI_WHO = 'ひとりで申し込めるのは、60歳以上の方、障害のある方、生活保護を受けている方など、単身者向の入居資格に当てはまる方です。'
+const POINT_TXT = `2月・8月の定期募集には、${POINT_NAME}もあります。抽せんではなく、住宅に困っている度合いの高い順に決まる方式で、ひとり親・高齢者・心身障害者・子どもが3人以上・特に所得の低い世帯などが対象です。`
+const ZUIJI_TXT = '2人以上の家族向けには、申込みのなかった住宅の一部を先着順で受け付ける随時募集もあり、空きがあればいつでも申し込めます。'
+const SEEN_TXT = `募集の種類と月は、${KUBUN_SEEN}にJKK東京の公式ページで確認しました。このページの倍率は抽せんの定期募集だけを数えたもので、ポイント方式・毎月募集・随時募集は入っていません。`
+// 次の定期募集の日程。公式ページで確かめた日程（data/koei-next.json）に載っているときだけ日付を書く。例年の月から計算しない。
+const NEXT_DATE = (() => {
+  const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'koei-next.json'), 'utf8')).areas.toei
+  const it = A.items.find((x) => x.from && x.to && x.from.startsWith(`${NEXT.y}-${String(NEXT.m).padStart(2, '0')}-`) && x.what.includes('定期募集'))
+  if (!it) return '日程は、開催が近づくとJKK東京が公表します。'
+  const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return { y, t: `${m}月${dd}日` } }
+  const a = d(it.from), b = d(it.to), c = d(A.checked)
+  return `申込みは${a.y}年${a.t}〜${b.t}です（${c.y}年${c.t}にJKK東京の公式ページで確認）。`
+})()
 
 // ── 書き出しはまとめて（途中で止まったら何も書かない）
 const pending = []
@@ -237,7 +266,7 @@ const cityPage = (s) => {
     },
     {
       q: `${s.city}の都営住宅は次にいつ募集されますか？`,
-      a: `都営住宅の定期募集は例年2月・5月・8月・11月の年4回で、次は${NEXT_LABEL}の回にあたります。ただし回ごとに出る募集区分が決まっていて、${NEXT_LABEL}の回に出るのは${NEXT_CATS.map((c) => c.short).join('・')}です。${tanshinNext ? '' : '単身者向は2月・8月の回にしか出ないため、この回では申し込めません。'}日程は開催の2週間〜1か月前にJKK東京が公表します。確定した日程はフクシルの予定表（${SITE}/calendar/）にも載せています。`,
+      a: `都営住宅の定期募集は例年2月・5月・8月・11月の年4回で、次は${NEXT_LABEL}の回にあたります。${NEXT_DATE}この回に出るのは${NEXT_OUT}です。${HITORI_SHORT}確定した日程はフクシルの予定表（${SITE}/calendar/）にも載せています。`,
     },
     {
       q: '都営住宅はどの区分で申し込むと当たりやすいですか？',
@@ -280,10 +309,10 @@ ${JUMP}
   <h2 id="waku">① まず「どの区分で出すか」で倍率が変わる</h2>
   <p>住宅を選ぶ前に、ここを確かめてください。${RANGE}の全${num(F.rows)}件を募集区分ごとに分けると、<strong>${esc(WAKU_LEAD.lo.short)}の中央値${WAKU_LEAD.lo.med}倍に対して${esc(WAKU_LEAD.hi.short)}は${WAKU_LEAD.hi.med}倍</strong>で、<strong>${WAKU_LEAD.ratio}倍</strong>ひらいています。都全体の数字です。</p>
 ${catTable(CAT_ALL)}
-  <p class="note">「出る回」は、その区分が実際に募集された月です。<strong>年4回の定期募集すべてに自分の区分が出るわけではありません。</strong>くわしくは<a href="toei-waku.html">募集区分ごとの倍率</a>にまとめました。</p>
+  <p class="note">「出る回」は、抽せんの定期募集でその区分が出た月です。<strong>${HITORI_SHORT}</strong>くわしくは<a href="toei-waku.html">募集区分ごとの倍率</a>にまとめました。</p>
 
   <div class="callout note">
-    <p><span class="tag">次の定期募集は${NEXT_LABEL}</span>この回に出るのは<strong>${NEXT_CATS.map((c) => esc(c.short)).join('・')}</strong>です。${tanshinNext ? '' : '<strong>単身者向・シルバーピア・単身車いす向はこの回には出ません</strong>（2月・8月の回です）。'}日程は開催の2週間〜1か月前にJKK東京が公表します。確定した日程は<a href="../calendar/">フクシルの予定表</a>に載せています（カレンダーアプリに購読できます）。</p>
+    <p><span class="tag">次の定期募集は${NEXT_LABEL}</span>この回に出るのは<strong>${esc(NEXT_OUT)}</strong>です。${tanshinNext ? '' : '単身者向という区分は出ませんが、<strong>世帯向の中にひとり用の部屋があります</strong>。'}<strong>${NEXT_DATE}</strong>確定した日程は<a href="../calendar/">フクシルの予定表</a>に載せています（カレンダーアプリに購読できます）。</p>
   </div>
 
 ${OFFER}
@@ -386,7 +415,7 @@ const wakuLink = (c) => (WAKU_SLUG[c.cat] && WAKUS.some((w) => w.cat === c.cat))
 // ── 親ページ ────────────────────────────────────────────────────────────────
 const wakuIndex = () => {
   const title = `都営住宅は申し込む区分で倍率が${WAKU_LEAD.ratio}倍違う｜${WAKU_LEAD.lo.med}倍と${WAKU_LEAD.hi.med}倍・定期募集${F.rounds}回の実測｜フクシル`
-  const desc = `都営住宅の倍率を募集区分ごとに数え直しました。${RANGE}の定期募集${F.rounds}回・${num(F.rows)}件で、${WAKU_LEAD.lo.short}は中央値${WAKU_LEAD.lo.med}倍、${WAKU_LEAD.hi.short}は${WAKU_LEAD.hi.med}倍で${WAKU_LEAD.ratio}倍の差。さらに区分ごとに出る募集回が決まっているため、年4回の定期募集のうち自分が申し込めるのは年2回です。次の定期募集（${NEXT_LABEL}）に出る区分もまとめました。`
+  const desc = `都営住宅の倍率を募集区分ごとに数え直しました。${RANGE}の定期募集${F.rounds}回・${num(F.rows)}件で、${WAKU_LEAD.lo.short}は中央値${WAKU_LEAD.lo.med}倍、${WAKU_LEAD.hi.short}は${WAKU_LEAD.hi.med}倍で${WAKU_LEAD.ratio}倍の差。区分ごとに出る月と、ひとりで申し込める募集の月、次の定期募集（${NEXT_LABEL}）に出る区分もまとめました。`
   const tanshinNext = NEXT_CATS.some((c) => c.short === '単身者向')
 
   const faq = [
@@ -396,11 +425,15 @@ const wakuIndex = () => {
     },
     {
       q: '都営住宅の定期募集は年に何回ありますか？',
-      a: `定期募集は例年2月・5月・8月・11月の年4回です。ただし回ごとに出る募集区分が決まっていて、5月と11月は${BY_MONTH.find((x) => x.m === 5).cats.map((c) => c.short).join('・')}、2月と8月は${BY_MONTH.find((x) => x.m === 2).cats.map((c) => c.short).join('・')}でした（${RANGE}の${F.rounds}回で観測）。つまり自分の区分の募集は年4回ではなく年2回です。`,
+      a: `定期募集は例年2月・5月・8月・11月の年4回です。回ごとに出る募集区分が違い、抽せんの募集は、5月と11月が${BY_MONTH.find((x) => x.m === 5).cats.map((c) => c.short).join('・')}、2月と8月が${BY_MONTH.find((x) => x.m === 2).cats.map((c) => c.short).join('・')}でした（${RANGE}の${F.rounds}回で観測）。2月と8月には、抽せんではない${POINT_NAME}もあります。定期募集のほかに、毎月募集と、先着順の随時募集もあります。`,
     },
     {
       q: `次の都営住宅の定期募集ではどの区分が出ますか？`,
-      a: `次は${NEXT_LABEL}の回にあたり、過去${F.rounds}回と同じであれば${NEXT_CATS.map((c) => c.short).join('・')}が出ます。${tanshinNext ? '' : '単身者向・シルバーピア・単身者用車いす使用者向は2月・8月の回なので、この回には出ません。'}日程と対象住宅は開催の2週間〜1か月前にJKK東京が公表します。`,
+      a: `次は${NEXT_LABEL}の回で、出るのは${NEXT_OUT}です。${tanshinNext ? '' : '単身者向という区分は出ませんが、世帯向の中にひとり用の部屋があります。'}${NEXT_DATE}`,
+    },
+    {
+      q: 'ひとり暮らしで都営住宅に申し込めるのは何月ですか？',
+      a: `${HITORI_TXT}${HITORI_WHO}`,
     },
   ]
 
@@ -409,10 +442,10 @@ const wakuIndex = () => {
   <h1>都営住宅は「どの区分で出すか」で倍率が${WAKU_LEAD.ratio}倍違う<br><small>${RANGE}の定期募集${F.rounds}回・${num(F.rows)}件の実測</small></h1>
   <p class="updated">最終更新：${READ_AT} ／ 出典＝JKK東京「申込地区別倍率表」${F.rounds}回分の読み取り</p>
 
-  <p class="lead">都営住宅の話は「どの団地が空いているか」に集まりがちですが、実測で先に効くのは<strong>申し込む区分</strong>のほうでした。${WAKU_LEAD.lo.short}の中央値${WAKU_LEAD.lo.med}倍に対して、${WAKU_LEAD.hi.short}は${WAKU_LEAD.hi.med}倍。<strong>${WAKU_LEAD.ratio}倍</strong>ひらいています。しかも区分ごとに出る募集回が決まっているため、<strong>年4回の定期募集のうち、自分が申し込めるのは年2回</strong>です。JKK東京は募集回ごとの倍率表を出すだけで、区分を横に並べた集計は公表していません。</p>
+  <p class="lead">都営住宅の話は「どの団地が空いているか」に集まりがちですが、実測で先に効くのは<strong>申し込む区分</strong>のほうでした。${WAKU_LEAD.lo.short}の中央値${WAKU_LEAD.lo.med}倍に対して、${WAKU_LEAD.hi.short}は${WAKU_LEAD.hi.med}倍。<strong>${WAKU_LEAD.ratio}倍</strong>ひらいています。しかも<strong>出る月も区分ごとに違います</strong>。ひとりで申し込める募集は、2月・8月のほかにもあります（<a href="#kai">②</a>）。JKK東京は募集回ごとの倍率表を出すだけで、区分を横に並べた集計は公表していません。</p>
 
   <div class="callout point">
-    <p><span class="tag">数字だけ</span>${WAKU_LEAD.lo.short} <strong>${WAKU_LEAD.lo.med}倍</strong>（申込者ゼロ${pct(WAKU_LEAD.lo.zero, WAKU_LEAD.lo.n)}%）／ ${WAKU_LEAD.hi.short} <strong>${WAKU_LEAD.hi.med}倍</strong>（申込者ゼロ${pct(WAKU_LEAD.hi.zero, WAKU_LEAD.hi.n)}%）。次の定期募集は<strong>${NEXT_LABEL}</strong>で、出るのは${NEXT_CATS.map((c) => esc(c.short)).join('・')}です。</p>
+    <p><span class="tag">数字だけ</span>${WAKU_LEAD.lo.short} <strong>${WAKU_LEAD.lo.med}倍</strong>（申込者ゼロ${pct(WAKU_LEAD.lo.zero, WAKU_LEAD.lo.n)}%）／ ${WAKU_LEAD.hi.short} <strong>${WAKU_LEAD.hi.med}倍</strong>（申込者ゼロ${pct(WAKU_LEAD.hi.zero, WAKU_LEAD.hi.n)}%）。次の定期募集は<strong>${NEXT_LABEL}</strong>で、出るのは${esc(NEXT_OUT)}です。${NEXT_DATE}</p>
   </div>
 
 ${JUMP}
@@ -424,18 +457,20 @@ ${catTable(CAT_ALL)}
 
 ${OFFER}
 
-  <h2 id="kai">② 自分の区分の募集は年2回しかない</h2>
-  <p>定期募集は例年2月・5月・8月・11月の年4回ですが、<strong>回ごとに出る区分が決まっています</strong>。${RANGE}の${F.rounds}回ではこうなっていました。</p>
-${tbl('<th>募集の月</th><th>出た募集区分</th>', BY_MONTH.map((x) => `  <tr><th scope="row">${x.m}月</th><td>${x.cats.map(wakuLink).join('／')}</td></tr>`).join('\n'))}
-  <p class="note">つまり<strong>単身で申し込む人が5月・11月の回を待っても、単身者向の募集は出ません</strong>。逆に世帯向・子育て向は2月・8月の回には出ません。募集案内が出てから気づくと、次の自分の回まで半年空きます。</p>
+  <h2 id="kai">② 区分ごとに出る月と、ひとりで申し込める月</h2>
+  <p>定期募集は例年2月・5月・8月・11月の年4回で、<strong>回ごとに出る区分が違います</strong>。${RANGE}の${F.rounds}回の倍率表と、JKK東京の案内をあわせるとこうなります。</p>
+${tbl('<th>募集の月</th><th>出た募集区分</th>', BY_MONTH.map((x) => `  <tr><th scope="row">${x.m}月</th><td>${x.cats.map(wakuLink).join('／')}${POINT.includes(x.m) ? `<br><small>${POINT_NAME}もあります（抽せんではありません）</small>` : '<br><small>世帯向の中に、ひとり用の部屋もあります</small>'}</td></tr>`).join('\n'))}
+  <p><strong>ひとりで申し込む方</strong>：${HITORI_TXT}${HITORI_WHO}</p>
+  <p><strong>2人以上で申し込む方</strong>：${POINT_TXT}${ZUIJI_TXT}</p>
+  <p class="note">${SEEN_TXT}</p>
 
   <div class="callout note">
-    <p><span class="tag">次の定期募集は${NEXT_LABEL}</span>過去${F.rounds}回と同じであれば、この回に出るのは<strong>${NEXT_CATS.map((c) => esc(c.short)).join('・')}</strong>です。${tanshinNext ? '' : '<strong>単身者向・シルバーピア・単身者用車いす使用者向はこの回には出ません。</strong>'}日程と対象住宅は開催の2週間〜1か月前にJKK東京が公表します。確定した日程は<a href="../calendar/">フクシルの予定表</a>に載せています（カレンダーアプリに購読できます）。<strong>ここに書いた「次の回に出る区分」は過去${F.rounds}回の実測からの見込みで、JKK東京が公表したものではありません。</strong></p>
+    <p><span class="tag">次の定期募集は${NEXT_LABEL}</span>この回に出るのは<strong>${esc(NEXT_OUT)}</strong>です。${tanshinNext ? '' : '単身者向という区分は出ませんが、<strong>世帯向の中にひとり用の部屋があります</strong>。'}<strong>${NEXT_DATE}</strong>確定した日程は<a href="../calendar/">フクシルの予定表</a>に載せています（カレンダーアプリに購読できます）。「この回に出る区分」は、過去${F.rounds}回の実測とJKK東京の案内をあわせたものです。くわしい資格と対象の住宅は、その回の募集案内でご確認ください。</p>
   </div>
 
   <h2 id="kubun">③ 区分ごとの中身</h2>
 ${WAKUS.map((w) => `  <h3><a href="toei-waku-${w.slug}.html">${esc(w.short)}</a>（${num(w.n)}件・中央値${w.med}倍）</h3>
-  <p>${esc(w.who)}向け。出るのは${w.when.map((m) => `${m}月`).join('・')}の回。申込者ゼロは${pct(w.zero, w.n)}%、${MIN_N}件以上観測できた申込先${num(w.houses.length)}件のうち${w.suki.length}件が${SUKI}倍未満でした。${w.byCity.length ? `区市町別でもっとも低いのは${esc(w.byCity[0].city)}（${w.byCity[0].med}倍・${w.byCity[0].n}件）です。` : ''}<a href="toei-waku-${w.slug}.html">${esc(w.short)}の倍率をくわしく見る →</a></p>`).join('\n')}
+  <p>${esc(w.who)}向け。抽せんの定期募集に出るのは${w.when.map((m) => `${m}月`).join('・')}の回。申込者ゼロは${pct(w.zero, w.n)}%、${MIN_N}件以上観測できた申込先${num(w.houses.length)}件のうち${w.suki.length}件が${SUKI}倍未満でした。${w.byCity.length ? `区市町別でもっとも低いのは${esc(w.byCity[0].city)}（${w.byCity[0].med}倍・${w.byCity[0].n}件）です。` : ''}<a href="toei-waku-${w.slug}.html">${esc(w.short)}の倍率をくわしく見る →</a></p>`).join('\n')}
 
   <div class="callout warn">
     <p><span class="tag">この数字の限界</span>区分は<strong>自分で選べるものではありません</strong>。世帯構成・年齢・障害の有無などの資格で決まります。2つ以上の資格に当てはまる場合だけ、どちらで出すかを選べます。また倍率が低い区分でも、<strong>申込資格（都内在住・収入基準・住宅困窮要件）を満たさなければ申し込めません</strong>。</p>
@@ -471,14 +506,20 @@ write('articles/toei-waku.html', wakuIndex())
 
 // ── 区分ごとの子ページ ──────────────────────────────────────────────────────
 const wakuPage = (w) => {
-  const title = `都営住宅の${w.short}は何倍？中央値${w.med}倍・募集は${w.when.map((m) => `${m}月`).join('と')}だけ｜フクシル`
-  const desc = `都営住宅の「${w.cat}」の倍率を、JKK東京の申込地区別倍率表${F.rounds}回分（${RANGE}）から数え直しました。観測できた募集は${num(w.n)}件、倍率の中央値は${w.med}倍、申込者ゼロは${pct(w.zero, w.n)}%。この区分が出るのは${w.when.map((m) => `${m}月`).join('・')}の定期募集だけです。区市町別・募集回ごとの倍率も載せています。`
+  const title = `都営住宅の${w.short}は何倍？中央値${w.med}倍・定期募集は${w.when.map((m) => `${m}月`).join('・')}｜フクシル`
+  const desc = `都営住宅の「${w.cat}」の倍率を、JKK東京の申込地区別倍率表${F.rounds}回分（${RANGE}）から数え直しました。観測できた募集は${num(w.n)}件、倍率の中央値は${w.med}倍、申込者ゼロは${pct(w.zero, w.n)}%。この区分が抽せんの定期募集に出るのは${w.when.map((m) => `${m}月`).join('・')}です。区市町別・募集回ごとの倍率も載せています。`
   const inNext = w.when.includes(NEXT.m)
+  // この区分の人が、上の月のほかに申し込める募集（区分ごと）。何も無い区分には何も書かない
+  const HOKA = {
+    tanshin: `${HITORI_TXT}${HITORI_WHO}`,
+    ippan: `${POINT_TXT}${POINT.includes(NEXT.m) ? `次は${NEXT_LABEL}の回で、${NEXT_DATE}` : ''}${ZUIJI_TXT}`,
+    kosodate: '若年夫婦・子育て世帯向は、2026年8月から、空きがあればいつでも申し込める先着順の随時募集も始まっています。',
+  }[w.slug] || ''
   const first = w.byRound[0], last = w.byRound[w.byRound.length - 1]
 
   const faq = [
     { q: `都営住宅の${w.short}の倍率はどれくらいですか？`, a: `${RANGE}の定期募集${F.rounds}回で観測できた${num(w.n)}件の中央値は${w.med}倍でした。都営住宅ぜんたいの中央値は${F.allMed}倍なので、${w.med > F.allMed ? '平均より高い' : w.med < F.allMed ? '平均より低い' : '平均とほぼ同じ'}区分です。申込者ゼロの募集は${pct(w.zero, w.n)}%ありました。` },
-    { q: `都営住宅の${w.short}はいつ募集されますか？`, a: `${RANGE}の${F.rounds}回では、この区分が出たのは${w.when.map((m) => `${m}月`).join('と')}の定期募集だけでした。年4回の定期募集すべてに出るわけではありません。次の定期募集は${NEXT_LABEL}で、${inNext ? 'この区分が出る回にあたります。' : 'この区分は出ない回にあたります（次にこの区分が出るのは、その先の回です）。'}日程は開催の2週間〜1か月前にJKK東京が公表します。` },
+    { q: `都営住宅の${w.short}はいつ募集されますか？`, a: `${RANGE}の${F.rounds}回では、抽せんの定期募集にこの区分が出たのは${w.when.map((m) => `${m}月`).join('・')}でした。次の定期募集は${NEXT_LABEL}で、${inNext ? 'この区分が出る回にあたります。' : 'この区分の抽せんは無い回にあたります。'}${inNext ? NEXT_DATE : ''}${HOKA}` },
     { q: `${w.short}で倍率が低いのはどの区市町ですか？`, a: w.byCity.length ? `10件以上観測できた区市町のうち、中央値がもっとも低いのは${w.byCity[0].city}（${w.byCity[0].med}倍・${w.byCity[0].n}件）、次が${w.byCity[1] ? `${w.byCity[1].city}（${w.byCity[1].med}倍）` : 'ありません'}でした。ただし申込資格と住む地域の希望が優先で、倍率だけで決めるものではありません。` : '10件以上観測できた区市町がないため、区市町別の比較は出していません。' },
   ]
 
@@ -487,12 +528,16 @@ const wakuPage = (w) => {
   <h1>都営住宅の${esc(w.short)}は何倍か<br><small>${RANGE}の定期募集${F.rounds}回・${num(w.n)}件の実測</small></h1>
   <p class="updated">最終更新：${READ_AT} ／ 出典＝JKK東京「申込地区別倍率表」${F.rounds}回分の読み取り</p>
 
-  <p class="lead">都営住宅の「${esc(w.cat)}」の倍率です。${esc(w.who)}が対象で、<strong>この区分が出るのは${w.when.map((m) => `${m}月`).join('と')}の定期募集だけ</strong>でした。${RANGE}に観測できた${num(w.n)}件の中央値は<strong>${w.med}倍</strong>です。</p>
+  <p class="lead">都営住宅の「${esc(w.cat)}」の倍率です。${esc(w.who)}が対象で、<strong>抽せんの定期募集に出るのは${w.when.map((m) => `${m}月`).join('・')}</strong>です。${RANGE}に観測できた${num(w.n)}件の中央値は<strong>${w.med}倍</strong>です。</p>
 
   <div class="callout point">
-    <p><span class="tag">数字だけ</span>中央値 <strong>${w.med}倍</strong>（都営住宅ぜんたいは${F.allMed}倍）。申込者ゼロの募集は<strong>${pct(w.zero, w.n)}%</strong>。${MIN_N}件以上観測できた申込先${num(w.houses.length)}件のうち<strong>${w.suki.length}件</strong>が${SUKI}倍未満でした。次の定期募集（${NEXT_LABEL}）に${inNext ? '<strong>この区分は出ます</strong>' : '<strong>この区分は出ません</strong>'}。</p>
+    <p><span class="tag">数字だけ</span>中央値 <strong>${w.med}倍</strong>（都営住宅ぜんたいは${F.allMed}倍）。申込者ゼロの募集は<strong>${pct(w.zero, w.n)}%</strong>。${MIN_N}件以上観測できた申込先${num(w.houses.length)}件のうち<strong>${w.suki.length}件</strong>が${SUKI}倍未満でした。次の定期募集（${NEXT_LABEL}）に${inNext ? '<strong>この区分は出ます</strong>' : '<strong>この区分の抽せんはありません</strong>'}。${inNext ? NEXT_DATE : ''}</p>
   </div>
-
+${HOKA ? `
+  <div class="callout note">
+    <p><span class="tag">${w.slug === 'tanshin' ? 'ひとりで申し込める月' : 'ほかの申し込み方'}</span>${HOKA}<br><small>${SEEN_TXT}</small></p>
+  </div>
+` : ''}
 ${JUMP}
 
   <h2 id="hikaku">① ほかの区分と比べる</h2>

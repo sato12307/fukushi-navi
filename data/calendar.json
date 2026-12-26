@@ -47,9 +47,10 @@
       "slug": "koei",
       "name": "公営住宅の募集",
       "desc": "都営住宅・県営住宅と主要都市の市営住宅で、申込期間・抽せん日・結果発表日が年月日まで公表されているもの。",
-      "note": "公表されている回だけを載せています。都営は年4回の定期募集（5月・8月・11月・2月）と毎月募集がありますが、次の回の日付は開催の2週間〜1か月前に公表されます。公表され次第この表に足します。★自治体ごとに回数も月も違います（横浜市は4月・10月、大阪市の定期募集は年2回）。",
+      "note": "公表されている回だけを載せています。都営は年4回の定期募集（5月・8月・11月・2月）と毎月募集がありますが、次の回の日付は開催が近づくと公表されます。公表され次第この表に足します。★自治体ごとに回数も月も違います（横浜市は4月・10月、大阪市の定期募集は年2回）。",
       "sources": [
         { "name": "JKK東京 都営住宅 定期募集", "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_teiki.html" },
+        { "name": "JKK東京 都営住宅 単身者向 随時募集", "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_zuiji_tannsinn.html" },
         { "name": "東京都 令和8年8月都営住宅入居者募集の概要", "url": "https://www.metro.tokyo.lg.jp/information/press/2026/07/2026072209" },
         { "name": "大阪市 令和8年度の市営住宅入居者募集の日程", "url": "https://www.city.osaka.lg.jp/hodoshiryo/toshiseibi/0000675035.html" },
         { "name": "名古屋市 令和8年度第2回市営住宅入居者一般募集", "url": "https://www.city.nagoya.jp/kurashi/juutaku/1014583/1014585/1014586/1014587/1014589/1014591.html" },
@@ -83,6 +84,9 @@
         { "date": "2027-01-06", "end": "2027-01-15", "title": "愛知県営住宅 定期募集 第3回 申込み", "kind": "公表", "url": "https://www.aichi-kousha.or.jp/prefectural/" },
         { "date": "2027-01-12", "end": "2027-01-20", "title": "滋賀県営住宅 第4回 申込み", "kind": "公表", "url": "https://shiga-kenei.com/guide/index.html" },
         { "date": "2027-01-15", "title": "静岡市営住宅 2月空家募集 住宅一覧の配布", "kind": "公表", "url": "https://s-jutaku.com/managed/nyuukyo/akiya/" },
+        { "date": "2027-01-19", "title": "都営住宅 単身者向の随時募集 電話受付（9時〜9時30分・先着順）", "kind": "公表", "note": "電話のみ・3戸。単身者向の入居資格に当てはまる方が対象です。", "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_zuiji_tannsinn.html" },
+        { "date": "2027-01-22", "title": "都営住宅 2月定期募集 資格等の概要の掲載（18時以降）", "kind": "公表", "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_teiki.html" },
+        { "date": "2027-02-01", "end": "2027-02-16", "title": "都営住宅 2月定期募集 申込み（オンラインは16日23時59分まで・郵送は16日必着）", "kind": "公表", "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_teiki.html" },
         { "date": "2027-02-01", "end": "2027-02-15", "title": "大阪市営住宅 2月定期募集 申込書の配布・受付", "kind": "公表", "url": "https://www.city.osaka.lg.jp/hodoshiryo/toshiseibi/0000675035.html" },
         { "date": "2027-02-01", "end": "2027-02-05", "title": "静岡市営住宅 2月空家募集 申込み（郵送・消印有効）", "kind": "公表", "url": "https://s-jutaku.com/managed/nyuukyo/akiya/" },
         { "date": "2027-02-09", "title": "川崎市営住宅 12月入居者募集 抽選・結果のホームページ掲載（14時予定）", "kind": "公表", "url": "https://www.city.kawasaki.jp/500/page/0000191956.html" }

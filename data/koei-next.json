@@ -11,11 +11,12 @@
    "label": "都営住宅",
    "org": "JKK東京",
    "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_teiki.html",
-   "checked": "2026-12-15",
+   "checked": "2026-12-26",
    "items": [
-    { "what": "令和8年11月の定期募集の抽せん会", "on": "2026-12-23", "src": "https://www.to-kousya.or.jp/kouei/toeibosyu/teiki_2026_11.html" }
+    { "what": "単身者向の随時募集（電話のみ・午前9時〜9時30分・先着順・3戸）", "on": "2027-01-19", "src": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_zuiji_tannsinn.html" },
+    { "what": "令和9年2月の定期募集の申込み（オンラインは16日23時59分まで・郵送は16日必着）", "from": "2027-02-01", "to": "2027-02-16", "src": "https://www.to-kousya.or.jp/kouei/toeibosyu/index_teiki.html" }
    ],
-   "note": "11月の定期募集（11月2日〜17日）は受付を終えています。次の定期募集は令和9年2月で、申込みの日程はまだ公表されていません（JKK東京の定期募集は2月・5月・8月・11月）。"
+   "note": "2月の定期募集は、家族向（ポイント方式）と、単身者向・シルバーピア（抽せん方式）です。資格等の概要は2027年1月22日の18時以降、募集住戸の詳細は2月1日以降に、JKK東京のページに出ます。単身者向は、毎月募集にも4月・7月・10月・1月に出ます。"
   },
   "saitama-ken": {
    "label": "埼玉県営住宅",
